@@ -132,7 +132,7 @@
       padding: 26px 24px;
       width: 100%;
       max-width: 300px;
-      height: var(--pori-pop-h, auto);
+      height: 27em;
       max-height: 100%;
       display: flex;
       flex-direction: column;
@@ -284,35 +284,6 @@
 
     .pori-bgm-btn.playing { color: #9ecfe6; }
 
-    /* 키패드 */
-    .pori-dots {
-      color: #e5e5e5;
-      letter-spacing: 3px;
-      margin-bottom: 11px;
-    }
-
-    .pori-dots b { color: #9ecfe6; font-weight: 400; }
-
-    .pori-keys {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-    }
-
-    .pori-keys a {
-      display: block;
-      padding: 9px 0;
-      border: 1px solid #ebebeb;
-      border-radius: 3px;
-      color: #2e2e2e;
-      font-weight: 700;
-      text-align: center;
-      text-decoration: none;
-    }
-
-    .pori-keys a:hover { background: #fafafa; }
-
-    .pori-keys .zero { grid-column: 2; }
   </style>
 
   <div class="pori-row">
@@ -333,7 +304,7 @@
       </div>
 
       <div class="pori-block pori-links">
-        <a class="pori-read" href="#intro">(1)</a><a class="pori-ng" href="#pori-k1">(2)</a>
+        <a class="pori-read" href="#intro">(1)</a><a class="pori-ng" href="prompt.html">(2)</a>
       </div>
 
       <div class="pori-block">
@@ -432,253 +403,39 @@
     </div>
   </div>
 
-  <!-- (2) 비밀번호 1 -->
-  <div class="pori-pop" id="pori-k1">
-    <div class="pori-pop-inner nofade">
-      <a class="pori-close" href="#pori-home">&times;</a>
-      <div class="pori-pop-title tight">Prompt</div>
-      <div class="pori-note">비밀번호를 입력해 주세요</div>
-      <div class="pori-dots">○○○○</div>
-      <div class="pori-keys">
-        <a href="#pori-w2">1</a><a href="#pori-k2">2</a><a href="#pori-w2">3</a>
-        <a href="#pori-w2">4</a><a href="#pori-w2">5</a><a href="#pori-w2">6</a>
-        <a href="#pori-w2">7</a><a href="#pori-w2">8</a><a href="#pori-w2">9</a>
-        <a class="zero" href="#pori-w2">0</a>
-      </div>
-    </div>
-  </div>
-
-  <!-- 비밀번호 2 -->
-  <div class="pori-pop" id="pori-k2">
-    <div class="pori-pop-inner nofade">
-      <a class="pori-close" href="#pori-home">&times;</a>
-      <div class="pori-pop-title tight">Prompt</div>
-      <div class="pori-note">비밀번호를 입력해 주세요</div>
-      <div class="pori-dots"><b>●</b>○○○</div>
-      <div class="pori-keys">
-        <a href="#pori-w3">1</a><a href="#pori-w3">2</a><a href="#pori-w3">3</a>
-        <a href="#pori-k3">4</a><a href="#pori-w3">5</a><a href="#pori-w3">6</a>
-        <a href="#pori-w3">7</a><a href="#pori-w3">8</a><a href="#pori-w3">9</a>
-        <a class="zero" href="#pori-w3">0</a>
-      </div>
-    </div>
-  </div>
-
-  <!-- 비밀번호 3 -->
-  <div class="pori-pop" id="pori-k3">
-    <div class="pori-pop-inner nofade">
-      <a class="pori-close" href="#pori-home">&times;</a>
-      <div class="pori-pop-title tight">Prompt</div>
-      <div class="pori-note">비밀번호를 입력해 주세요</div>
-      <div class="pori-dots"><b>●●</b>○○</div>
-      <div class="pori-keys">
-        <a href="#pori-k4">1</a><a href="#pori-w4">2</a><a href="#pori-w4">3</a>
-        <a href="#pori-w4">4</a><a href="#pori-w4">5</a><a href="#pori-w4">6</a>
-        <a href="#pori-w4">7</a><a href="#pori-w4">8</a><a href="#pori-w4">9</a>
-        <a class="zero" href="#pori-w4">0</a>
-      </div>
-    </div>
-  </div>
-
-  <!-- 비밀번호 4 -->
-  <div class="pori-pop" id="pori-k4">
-    <div class="pori-pop-inner nofade">
-      <a class="pori-close" href="#pori-home">&times;</a>
-      <div class="pori-pop-title tight">Prompt</div>
-      <div class="pori-note">비밀번호를 입력해 주세요</div>
-      <div class="pori-dots"><b>●●●</b>○</div>
-      <div class="pori-keys">
-        <a href="#pori-x">1</a><a href="#prompt">2</a><a href="#pori-x">3</a>
-        <a href="#pori-x">4</a><a href="#pori-x">5</a><a href="#pori-x">6</a>
-        <a href="#pori-x">7</a><a href="#pori-x">8</a><a href="#pori-x">9</a>
-        <a class="zero" href="#pori-x">0</a>
-      </div>
-    </div>
-  </div>
-
-  <!-- 틀린 경로 2 -->
-  <div class="pori-pop" id="pori-w2">
-    <div class="pori-pop-inner nofade">
-      <a class="pori-close" href="#pori-home">&times;</a>
-      <div class="pori-pop-title tight">Prompt</div>
-      <div class="pori-note">비밀번호를 입력해 주세요</div>
-      <div class="pori-dots"><b>●</b>○○○</div>
-      <div class="pori-keys">
-        <a href="#pori-w3">1</a><a href="#pori-w3">2</a><a href="#pori-w3">3</a>
-        <a href="#pori-w3">4</a><a href="#pori-w3">5</a><a href="#pori-w3">6</a>
-        <a href="#pori-w3">7</a><a href="#pori-w3">8</a><a href="#pori-w3">9</a>
-        <a class="zero" href="#pori-w3">0</a>
-      </div>
-    </div>
-  </div>
-
-  <!-- 틀린 경로 3 -->
-  <div class="pori-pop" id="pori-w3">
-    <div class="pori-pop-inner nofade">
-      <a class="pori-close" href="#pori-home">&times;</a>
-      <div class="pori-pop-title tight">Prompt</div>
-      <div class="pori-note">비밀번호를 입력해 주세요</div>
-      <div class="pori-dots"><b>●●</b>○○</div>
-      <div class="pori-keys">
-        <a href="#pori-w4">1</a><a href="#pori-w4">2</a><a href="#pori-w4">3</a>
-        <a href="#pori-w4">4</a><a href="#pori-w4">5</a><a href="#pori-w4">6</a>
-        <a href="#pori-w4">7</a><a href="#pori-w4">8</a><a href="#pori-w4">9</a>
-        <a class="zero" href="#pori-w4">0</a>
-      </div>
-    </div>
-  </div>
-
-  <!-- 틀린 경로 4 -->
-  <div class="pori-pop" id="pori-w4">
-    <div class="pori-pop-inner nofade">
-      <a class="pori-close" href="#pori-home">&times;</a>
-      <div class="pori-pop-title tight">Prompt</div>
-      <div class="pori-note">비밀번호를 입력해 주세요</div>
-      <div class="pori-dots"><b>●●●</b>○</div>
-      <div class="pori-keys">
-        <a href="#pori-x">1</a><a href="#pori-x">2</a><a href="#pori-x">3</a>
-        <a href="#pori-x">4</a><a href="#pori-x">5</a><a href="#pori-x">6</a>
-        <a href="#pori-x">7</a><a href="#pori-x">8</a><a href="#pori-x">9</a>
-        <a class="zero" href="#pori-x">0</a>
-      </div>
-    </div>
-  </div>
-
-  <!-- 비밀번호 실패 -->
-  <div class="pori-pop" id="pori-x">
-    <div class="pori-pop-inner nofade">
-      <a class="pori-close" href="#pori-home">&times;</a>
-      <div class="pori-pop-title tight">Prompt</div>
-      <div class="pori-note">비밀번호가 올바르지 않습니다</div>
-      <div class="pori-dots">○○○○</div>
-      <div class="pori-keys">
-        <a href="#pori-w2">1</a><a href="#pori-k2">2</a><a href="#pori-w2">3</a>
-        <a href="#pori-w2">4</a><a href="#pori-w2">5</a><a href="#pori-w2">6</a>
-        <a href="#pori-w2">7</a><a href="#pori-w2">8</a><a href="#pori-w2">9</a>
-        <a class="zero" href="#pori-w2">0</a>
-      </div>
-    </div>
-  </div>
-
-  <!-- Prompt -->
-  <div class="pori-pop" id="prompt">
-    <div class="pori-pop-inner nofade">
-      <a class="pori-close" href="#pori-home">&times;</a>
-      <div class="pori-pop-title tight">Prompt</div>
-      <div class="pori-note" id="pori-copy-note">사진을 누르면 프롬프트가 복사됩니다</div>
-      <div class="pori-grid">
-        <button class="pori-thumb" type="button" onclick="poriCopy(this)" data-prompt="boy, 1.5::aged up::, short hair, light blue hair, hair between eyes, long low ponytail, 1.5::long ponytail::, tied hair, pale skin, light green eyes, dark navy military uniform, dark navy peaked cap gold emblem and gold chin strap, white necktie, double-breasted military coat, gold buttons, gold trim, iron cross badge on chest, epaulettes, chest pocket, large gold folded cuffs, black dress shirt, black leather gloves, wide black belt with large gold buckle,"><img src="prompt1.jpg" alt="우주"></button>
-        <button class="pori-thumb" type="button" onclick="poriCopy(this)" data-prompt="girl, light silver hair, long hair, low twintails, black hair ribbon, black hairband, pale skin, light blue eyes, tareme, small breasts, white dress shirt, black necktie, black jacket, black pleated skirt, frilled skirt, bare legs, smile eyes,"><img src="prompt2.jpg" alt="세계"></button>
-        <button class="pori-thumb" type="button" onclick="poriCopy(this)" data-prompt="boy, handsome young man, 2::short hair::, pure orange hair, light orange hair, strawberry blonde hair, messy hair, 2::swept bangs::, pale skin, 3::light blue eyes::, slender build, sharp jawline, white military uniform shirt, short sleeves, black shoulder boards, gold rank stripes, black necktie, gold winged badge, chest insignia, name tag pin, black dress pants, silver wristwatch, pilot uniform, naval officer uniform, light smile,"><img src="prompt3.jpg" alt="선우"></button>
-        <button class="pori-thumb" type="button" onclick="poriCopy(this)" data-prompt="girl, black hair, long hair, 1.5::curtained hair, swept bangs::, 2::low ponytail::, 1::silver hairpin on right::, black ribbon, pale skin, gray eyes, 1.5::tareme::, small breasts, black ruffled camisole top with inner layer, white bow details, white layered skirt, black ribbon leg warmers, white hair scrunchies on hand, cute doll-like fashion, expressionless,"><img src="prompt4.jpg" alt="사해"></button>
-      </div>
-    </div>
-  </div>
-
   <script>
-    function poriCopy(btn) {
-      var text = btn.getAttribute("data-prompt");
-      var note = document.getElementById("pori-copy-note");
-      var label = "사진을 누르면 프롬프트가 복사됩니다";
-      var done = function () {
-        note.textContent = "복사되었습니다 𖤐";
-        setTimeout(function () { note.textContent = label; }, 1200);
-      };
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(done, function () { poriFallback(text, done); });
-      } else {
-        poriFallback(text, done);
-      }
-    }
-
-    function poriFallback(text, done) {
-      var ta = document.createElement("textarea");
-      ta.value = text;
-      ta.style.position = "fixed";
-      ta.style.opacity = "0";
-      document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand("copy"); done(); } catch (e) {}
-      document.body.removeChild(ta);
-    }
-
     var poriBgm = document.getElementById("pori-bgm");
     var poriBgmBtn = document.getElementById("pori-bgm-btn");
-    var poriBgmStarted = false;
-    var poriGain = null;
     poriBgm.volume = 1;
 
-    var PORI_BOOST = 1.5;
-
-    function poriBoost() {
-      if (poriGain) {
-        if (poriGain.context.state === "suspended") poriGain.context.resume();
-        return;
-      }
-      try {
-        var Ctx = window.AudioContext || window.webkitAudioContext;
-        if (!Ctx) return;
-        var ctx = new Ctx();
-        var src = ctx.createMediaElementSource(poriBgm);
-        poriGain = ctx.createGain();
-        poriGain.gain.value = PORI_BOOST;
-        src.connect(poriGain);
-        poriGain.connect(ctx.destination);
-        if (ctx.state === "suspended") ctx.resume();
-      } catch (e) {}
-    }
-
     function poriBgmStart() {
-      if (poriBgmStarted) return;
-      poriBoost();
+      if (!poriBgm.paused) return;
       var played = poriBgm.play();
-      if (played && played.then) {
-        played.then(function () {
-          poriBgmStarted = true;
-          poriBgmBtn.classList.add("playing");
-        }, function () {});
-      } else {
-        poriBgmStarted = true;
-        poriBgmBtn.classList.add("playing");
-      }
+      if (played && played.catch) played.catch(function () {});
     }
+
+    poriBgm.addEventListener("playing", function () {
+      poriBgmBtn.classList.add("playing");
+    });
+
+    poriBgm.addEventListener("pause", function () {
+      poriBgmBtn.classList.remove("playing");
+    });
 
     document.addEventListener("pointerdown", poriBgmStart);
+    document.addEventListener("touchend", poriBgmStart);
     document.addEventListener("click", poriBgmStart);
-    document.addEventListener("touchstart", poriBgmStart);
 
     function poriToggleBgm(e) {
       e.stopPropagation();
-      poriBgmStarted = true;
-      poriBoost();
       if (poriBgm.paused) {
-        poriBgm.play();
-        poriBgmBtn.classList.add("playing");
+        var played = poriBgm.play();
+        if (played && played.catch) played.catch(function () {});
       } else {
         poriBgm.pause();
-        poriBgmBtn.classList.remove("playing");
       }
     }
 
-
-    function poriPopSize() {
-      var inner = document.querySelector("#prompt .pori-pop-inner");
-      if (!inner) return;
-      var pop = inner.parentNode;
-      document.documentElement.style.setProperty("--pori-pop-h", "auto");
-      pop.style.visibility = "hidden";
-      pop.style.display = "flex";
-      inner.style.height = "auto";
-      var h = Math.ceil(inner.getBoundingClientRect().height);
-      inner.style.height = "";
-      pop.style.display = "";
-      pop.style.visibility = "";
-      if (h > 0) document.documentElement.style.setProperty("--pori-pop-h", h + "px");
-    }
-
-    poriPopSize();
-    window.addEventListener("resize", poriPopSize);
-    window.addEventListener("load", poriPopSize);
   </script>
 
 </div>
