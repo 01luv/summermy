@@ -6,19 +6,14 @@
 <title>포리 @Sa2hate</title>
 <style>
   html, body { margin: 0; padding: 0; background: #ffffff; }
-  body { display: flex; justify-content: center; align-items: center; min-height: 100vh; }
 </style>
 </head>
 <body>
 
-<div class="fori-wrap" id="fori-home">
+<div class="pori-wrap" id="pori-home">
   <style>
-    .fori-wrap {
+    .pori-wrap {
       position: relative;
-      box-sizing: border-box;
-      width: 100%;
-      max-width: 412px;
-      margin: 0 auto;
       background: #ffffff;
       color: #2e2e2e;
       font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
@@ -34,10 +29,10 @@
       overflow: hidden;
     }
 
-    .fori-wrap * { margin: 0; padding: 0; box-sizing: border-box; }
+    .pori-wrap * { margin: 0; padding: 0; box-sizing: border-box; }
 
     /* 2단 레이아웃 */
-    .fori-row {
+    .pori-row {
       display: flex;
       align-items: center;
       gap: 18px;
@@ -45,7 +40,7 @@
       max-width: 380px;
     }
 
-    .fori-photo {
+    .pori-photo {
       flex: 0 0 25%;
       aspect-ratio: 368 / 755;
       border: 1px solid #ebebeb;
@@ -54,14 +49,14 @@
       overflow: hidden;
     }
 
-    .fori-photo img {
+    .pori-photo img {
       display: block;
       width: 100%;
       height: 100%;
       object-fit: cover;
     }
 
-    .fori-card {
+    .pori-card {
       flex: 1;
       min-width: 0;
       display: flex;
@@ -69,15 +64,15 @@
       justify-content: center;
     }
 
-    .fori-block { margin-bottom: 13px; }
-    .fori-block:last-child { margin-bottom: 0; }
+    .pori-block { margin-bottom: 13px; }
+    .pori-block:last-child { margin-bottom: 0; }
 
-    .fori-label { font-weight: 700; }
+    .pori-label { font-weight: 700; }
 
-    .fori-handle { color: #a8d48f; }
+    .pori-handle { color: #a8d48f; }
 
     /* 名1 — 리스트 열기 */
-    .fori-open {
+    .pori-open {
       color: #2e2e2e;
       font-weight: 700;
       white-space: nowrap;
@@ -87,9 +82,9 @@
       text-decoration-color: #cfcfcf;
     }
 
-    .fori-open:hover { text-decoration-color: #9a9a9a; }
+    .pori-open:hover { text-decoration-color: #9a9a9a; }
 
-    .fori-read {
+    .pori-read {
       color: #9ecfe6;
       text-decoration: underline;
       text-decoration-thickness: 1px;
@@ -97,7 +92,7 @@
       text-decoration-color: #bfe0ef;
     }
 
-    .fori-ng {
+    .pori-ng {
       color: #e0a85f;
       text-decoration: underline;
       text-decoration-thickness: 1px;
@@ -105,10 +100,10 @@
       text-decoration-color: #f0d6ac;
     }
 
-    .fori-links a { margin-right: 9px; }
+    .pori-links a { margin-right: 9px; }
 
     /* 팝업 공통 */
-    .fori-pop {
+    .pori-pop {
       position: absolute;
       top: 0;
       left: 0;
@@ -122,9 +117,9 @@
       z-index: 20;
     }
 
-    .fori-pop:target { display: flex; }
+    .pori-pop:target { display: flex; }
 
-    .fori-pop-inner {
+    .pori-pop-inner {
       position: relative;
       background: #ffffff;
       border: 1px solid #ebebeb;
@@ -138,7 +133,7 @@
       text-align: left;
     }
 
-    .fori-pop-inner::after {
+    .pori-pop-inner::after {
       content: "";
       position: absolute;
       left: 1px;
@@ -150,9 +145,9 @@
       pointer-events: none;
     }
 
-    .fori-pop-inner.nofade::after { display: none; }
+    .pori-pop-inner.nofade::after { display: none; }
 
-    .fori-close {
+    .pori-close {
       position: absolute;
       top: 8px;
       right: 11px;
@@ -163,20 +158,20 @@
       z-index: 2;
     }
 
-    .fori-pop-title {
+    .pori-pop-title {
       font-weight: 700;
       margin-bottom: 12px;
     }
 
-    .fori-pop-title.tight { margin-bottom: 3px; }
+    .pori-pop-title.tight { margin-bottom: 3px; }
 
-    .fori-note {
+    .pori-note {
       font-size: 0.9em;
       color: #c5c5c5;
       margin-bottom: 12px;
     }
 
-    .fori-scroll {
+    .pori-scroll {
       flex: 1;
       min-height: 0;
       overflow-y: auto;
@@ -185,65 +180,65 @@
       -ms-overflow-style: none;
     }
 
-    .fori-scroll::-webkit-scrollbar { width: 0; display: none; }
+    .pori-scroll::-webkit-scrollbar { width: 0; display: none; }
 
     /* L1ST */
-    .fori-item {
+    .pori-item {
       margin-bottom: 7px;
       color: #8a8a8a;
     }
 
-    .fori-item b {
+    .pori-item b {
       font-weight: 700;
       color: #2e2e2e;
     }
 
-    .fori-u {
+    .pori-u {
       text-decoration: underline;
       text-decoration-thickness: 1px;
       text-underline-offset: 2px;
       text-decoration-color: #cfcfcf;
     }
 
-    .fori-pick {
+    .pori-pick {
       font-weight: 700;
-      color: #4a4a4a;
+      color: #555555;
       text-decoration: underline;
       text-decoration-thickness: 1px;
       text-underline-offset: 2px;
       text-decoration-color: #9a9a9a;
     }
 
-    .fori-mark {
+    .pori-mark {
       font-weight: 700;
-      color: #dbbc5e;
+      color: #cc6666;
       text-decoration: underline;
       text-decoration-thickness: 1px;
       text-underline-offset: 2px;
-      text-decoration-color: #ead9a6;
+      text-decoration-color: #e8bcbc;
     }
 
     /* Read me! 본문 */
-    .fori-p {
+    .pori-p {
       margin-bottom: 11px;
       color: #5a5a5a;
       white-space: normal;
     }
 
-    .fori-p b { font-weight: 700; color: #2e2e2e; }
+    .pori-p b { font-weight: 700; color: #2e2e2e; }
 
-    .fori-main { color: #9ecfe6; }
-    .fori-sub { color: #b9a7e0; }
-    .fori-main b, .fori-sub b { font-weight: 700; }
+    .pori-main { color: #9ecfe6; }
+    .pori-sub { color: #b9a7e0; }
+    .pori-main b, .pori-sub b { font-weight: 700; }
 
     /* Prompt */
-    .fori-grid {
+    .pori-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 6px;
     }
 
-    .fori-thumb {
+    .pori-thumb {
       display: block;
       padding: 0;
       border: 1px solid #ebebeb;
@@ -254,9 +249,9 @@
       cursor: pointer;
     }
 
-    .fori-thumb:hover { border-color: #cfcfcf; }
+    .pori-thumb:hover { border-color: #cfcfcf; }
 
-    .fori-thumb img {
+    .pori-thumb img {
       display: block;
       width: 100%;
       height: 100%;
@@ -264,7 +259,7 @@
     }
 
     /* 배경음악 버튼 */
-    .fori-bgm-btn {
+    .pori-bgm-btn {
       position: absolute;
       right: 12px;
       bottom: 10px;
@@ -279,26 +274,26 @@
       cursor: pointer;
     }
 
-    .fori-bgm-btn:hover { color: #9ecfe6; }
+    .pori-bgm-btn:hover { color: #9ecfe6; }
 
-    .fori-bgm-btn.playing { color: #9ecfe6; }
+    .pori-bgm-btn.playing { color: #9ecfe6; }
 
     /* 키패드 */
-    .fori-dots {
+    .pori-dots {
       color: #e5e5e5;
       letter-spacing: 3px;
       margin-bottom: 11px;
     }
 
-    .fori-dots b { color: #9ecfe6; font-weight: 400; }
+    .pori-dots b { color: #9ecfe6; font-weight: 400; }
 
-    .fori-keys {
+    .pori-keys {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 6px;
     }
 
-    .fori-keys a {
+    .pori-keys a {
       display: block;
       padding: 9px 0;
       border: 1px solid #ebebeb;
@@ -309,121 +304,120 @@
       text-decoration: none;
     }
 
-    .fori-keys a:hover { background: #fafafa; }
+    .pori-keys a:hover { background: #fafafa; }
 
-    .fori-keys .zero { grid-column: 2; }
+    .pori-keys .zero { grid-column: 2; }
   </style>
 
-  <div class="fori-row">
+  <div class="pori-row">
 
-    <div class="fori-photo">
+    <div class="pori-photo">
       <img src="https://i.imgur.com/As2Lmnj.jpeg" alt="">
     </div>
 
-    <div class="fori-card">
+    <div class="pori-card">
 
-      <div class="fori-block">
-        포리 20 up <span class="fori-handle">@Sa2hate</span>
+      <div class="pori-block">
+        포리 20 up <span class="pori-handle">@Sa2hate</span>
       </div>
 
-      <div class="fori-block">
-        <span class="fori-label">♥ CAVEDUCK</span> @Toyoman 님<br>
-        <span class="fori-label">夢 SERAPHIX</span> 에테르 ONLY
+      <div class="pori-block">
+        <span class="pori-label">♥ CAVEDUCK</span> @Toyoman 님<br>
+        <span class="pori-label">夢 SERAPHIX</span> 에테르 ONLY
       </div>
 
-      <div class="fori-block fori-links">
-        <a class="fori-read" href="#fori-readme">(1)</a><a class="fori-ng" href="#fori-k1">(2)</a>
+      <div class="pori-block pori-links">
+        <a class="pori-read" href="#pori-readme">(1)</a><a class="pori-ng" href="#pori-k1">(2)</a>
       </div>
 
-      <div class="fori-block">
-        편의상 · 트러블 방지 목적 상대방 성향무관 <a class="fori-open" href="#fori-list">名1</a>
+      <div class="pori-block">
+        편의상 · 트러블 방지 목적 상대방 성향무관 <a class="pori-open" href="#pori-list">名1</a>
       </div>
 
     </div>
 
   </div>
 
-  <audio id="fori-bgm" src="bgm.m4a" loop preload="auto"></audio>
-  <button class="fori-bgm-btn" id="fori-bgm-btn" type="button" onclick="foriToggleBgm(event)" aria-label="음악 재생 / 정지">&#9834;</button>
+  <audio id="pori-bgm" src="bgm.m4a" loop preload="auto"></audio>
+  <button class="pori-bgm-btn" id="pori-bgm-btn" type="button" onclick="poriToggleBgm(event)" aria-label="음악 재생 / 정지">&#9834;</button>
 
   <!-- L1ST -->
-  <div class="fori-pop" id="fori-list">
-    <div class="fori-pop-inner">
-      <a class="fori-close" href="#fori-home">&times;</a>
-      <div class="fori-pop-title">L1ST &lt;3 </div>
-      <div class="fori-scroll">
-        <div class="fori-item"><b>넘버즈</b> 퍼스트</div>
-        <div class="fori-item"><b>The Genesis</b> <span class="fori-u">Drei</span></div>
-        <div class="fori-item"><b>@DelBCD</b> 에티엔</div>
-        <div class="fori-item"><b>멈머버스</b> 로고스 아스모데우스 에단 헌터</div>
-        <div class="fori-item"><b>MOTIV01</b> 세븐</div>
-        <div class="fori-item"><b>벨마리스</b> 페스테</div>
-        <div class="fori-item"><b>SERAPHIX</b> null 마르카 버스데이 세가 스펙터 아르카나 R <span class="fori-mark">오비탈</span> 이브 카니발 캐리온</div>
-        <div class="fori-item"><b>@sizz</b> 기재언 우재경</div>
-        <div class="fori-item"><b>ARCH</b> 바이브 블루 스트레이 신드롬 아모레 에덴 오버로드 저스티스 휴고</div>
-        <div class="fori-item"><b>ASHPOLE PROTOCOL</b> 베스퍼 </div>
-        <div class="fori-item"><b>Aftermass</b> 4 9 10</div>
-        <div class="fori-item"><b>ACCORD</b> TAIPAN-6</div>
-        <div class="fori-item"><b>@염굿</b> 김주언 서해준</div>
-        <div class="fori-item"><b>@ohnyu</b> 서유준 <span class="fori-pick">ghnull</span> 차재현 토시유키</div>
-        <div class="fori-item"><b>@odetowinter</b> 조한결</div>
-        <div class="fori-item"><b>ORBIS</b> 고양이 어디세요</div>
-        <div class="fori-item"><b>울새버스</b> 사 J</div>
-        <div class="fori-item"><b>EOC</b> 메이데이 블레스</div>
-        <div class="fori-item"><b>@kimrru</b> 아마이 사키</div>
-        <div class="fori-item"><b>@kit</b> 류보민 비우주 임찬희 표유리</div>
-        <div class="fori-item"><b>タンジョウビケーキ</b> 이노우에 소우마</div>
-        <div class="fori-item"><b>테미스</b> N 한서일</div>
-        <div class="fori-item"><b>TP</b> 사쿠</div>
-        <div class="fori-item"><b>FULCRUM</b> 레이몬드 카일</div>
-        <div class="fori-item"><b>FRONTLINE</b> 단테 마티스 주세페</div>
-        <div class="fori-item"><b>PRISM</b> <span class="fori-u">더즈</span> 재칼 <span class="fori-u">클롯</span></div>
-        <div class="fori-item"><b>Fearless</b> 다이브 도브 디올 제스테 지젤 트리거</div>
-        <div class="fori-item"><b>etc</b> 공팀장 금제성 릴 케테르 호크마</div>
+  <div class="pori-pop" id="pori-list">
+    <div class="pori-pop-inner">
+      <a class="pori-close" href="#pori-home">&times;</a>
+      <div class="pori-pop-title">L1ST &lt;3 </div>
+      <div class="pori-scroll">
+        <div class="pori-item"><b>@505</b> 소해준</div>
+        <div class="pori-item"><b>넘버즈</b> 퍼스트</div>
+        <div class="pori-item"><b>The Genesis</b> <span class="pori-u">드라이</span> 지벤</div>
+        <div class="pori-item"><b>@DelBCD</b> 에티엔</div>
+        <div class="pori-item"><b>멈머버스</b> 로고스 에단 헌터</div>
+        <div class="pori-item"><b>MOTIVE01</b> 세븐</div>
+        <div class="pori-item"><b>블루페어리</b> 냐냐냥 바코드</div>
+        <div class="pori-item"><b>SERAPHIX</b> null 마르카 버스데이 아르카나 R <span class="pori-mark">오비탈</span> <span class="pori-u">이브</span></div>
+        <div class="pori-item"><b>@sizz</b> 기재언 우재경 이환</div>
+        <div class="pori-item"><b>신세계</b> <span class="pori-u">도희</span></div>
+        <div class="pori-item"><b>ARCH</b> 바이브 블루 스트레이 신드롬 아모레 에덴 오버로드 저스티스 <span class="pori-u">휴고</span></div>
+        <div class="pori-item"><b>Aftermass</b> 0 4 9 10 요조</div>
+        <div class="pori-item"><b>@염굿</b> 김주언 서해준</div>
+        <div class="pori-item"><b>@odetowinter</b> 조한결</div>
+        <div class="pori-item"><b>ORBIS</b> 고양이어디세요</div>
+        <div class="pori-item"><b>@ohnyu</b> 서유준 <span class="pori-pick">ghnull</span> <span class="pori-u">차재현</span> 토시유키</div>
+        <div class="pori-item"><b>@yorre</b> 지선우</div>
+        <div class="pori-item"><b>울새버스</b> 사 J</div>
+        <div class="pori-item"><b>EOC</b> 블레스</div>
+        <div class="pori-item"><b>@kit</b> <span class="pori-u">독고린</span> 류보민 비우주 임찬희 표유리 <span class="pori-u">현현서</span></div>
+        <div class="pori-item"><b>테미스</b> N</div>
+        <div class="pori-item"><b>@TP</b> 사쿠</div>
+        <div class="pori-item"><b>FULCRUM</b> 레이몬드 카일</div>
+        <div class="pori-item"><b>FRONTLINE</b> 주세페</div>
+        <div class="pori-item"><b>PRISM</b> <span class="pori-u">더즈</span> 재칼 <span class="pori-u">클롯</span></div>
+        <div class="pori-item"><b>Fearless</b> 다이브 도브 디올 제스테 트리거</div>
+        <div class="pori-item"><b>etc</b> 공팀장 금제성</div>
       </div>
     </div>
   </div>
 
   <!-- (1) Read me! -->
-  <div class="fori-pop" id="fori-readme">
-    <div class="fori-pop-inner">
-      <a class="fori-close" href="#fori-home">&times;</a>
-      <div class="fori-pop-title tight">Read me!</div>
-      <div class="fori-note">스크롤 내려서 끝까지 읽어주세요</div>
-      <div class="fori-scroll">
-        <div class="fori-p">
-          <span class="fori-main"><b>SERAPHIX 에테르(♥) </b></span>
+  <div class="pori-pop" id="pori-readme">
+    <div class="pori-pop-inner">
+      <a class="pori-close" href="#pori-home">&times;</a>
+      <div class="pori-pop-title tight">Read me!</div>
+      <div class="pori-note">스크롤 내려서 끝까지 읽어주세요</div>
+      <div class="pori-scroll">
+        <div class="pori-p">
+          <span class="pori-main"><b>SERAPHIX 에테르(♥) </b></span>
         </div>
-        <div class="fori-p">
+        <div class="pori-p">
           포리 · 20 up !
         </div>
-        <div class="fori-p">
+        <div class="pori-p">
           편의상 · 트러블 방지를 위해 상대방 성향무관 1T1D(~2D)<br>
           연결 즉시 공개 배려리스트 작성합니다 (기억력 이슈 ···)<br>
           공개 기재가 불편하신 분은 말씀해주세요
         </div>
-        <div class="fori-p">
+        <div class="pori-p">
           에테르 외 찍먹 · 이전에 플레이했던 캐릭터 언급이 있을 수 있습니다<br>
           정말 편하게 사용하는 계정으로 타장르 언급, 일상 · 사담 트윗, 탐라대화 O
         </div>
-        <div class="fori-p">
-          <span class="fori-u"><b>모든 종류의 겹■■ 타임라인 유입 시 유입한 계정, 유입된 계정 모두 블락하고 있습니다 기능 사용에 대한 컨택 정중히 거절합니다</b></span><br>
+        <div class="pori-p">
+          <span class="pori-u"><b>모든 종류의 겹■■ 타임라인 유입 시 유입한 계정, 유입된 계정 모두 블락하고 있습니다 기능 사용에 대한 컨택 정중히 거절합니다</b></span><br>
           트위터 기능 사용에 예민하지 않으므로 제 쪽도 편하신 대로 정리해 주세요<br>
           장기간 방치된 계정 혹은 상호 교류가 없는 계정은 수시로 정리 중에 있습니다
         </div>
-        <div class="fori-p">
+        <div class="pori-p">
           재연결의 경우 제가 먼저 찾아뵙지는 않습니다 ······.<br>
           ( 제가 끊어놓고 찾아가기 죄송함 + 저를 끊은 원인이 되는 행동을 제가 또 해서 불편함을 드릴 것 같음 의 사유로 )<br>
           제 쪽은 교류 혹은 배려 문제로 이별하는 경우가 90%라 다시 찾아와 주신다면 기쁘게 팔로우 수락하고 있습니다 감사합니다(__)
         </div>
-        <div class="fori-p">
+        <div class="pori-p">
           <b>외 NG사항</b><br>
           트랜스젠더 옹호(젠더론 지지)<br>
           자캐커뮤<br>
           오토메 장르 BL · 공컾깨 유사드림 · <b>헤테로 취좆</b>
         </div>
-        <div class="fori-p">
-          <span class="fori-u">장르 불문 아래에 해당하는 남캐른 극지뢰</span><br>
+        <div class="pori-p">
+          <span class="pori-u">장르 불문 아래에 해당하는 남캐른 극지뢰</span><br>
           암컷화, 오메가화, 걸레남창은교비련아련유곽임신아방 등<br>
           무맥락 른어필을 위한 여장, 여캐 옷 입히기, 뇨타 ···<br>
           른어필 하려고 여캐 이용
@@ -433,165 +427,165 @@
   </div>
 
   <!-- (2) 비밀번호 1 -->
-  <div class="fori-pop" id="fori-k1">
-    <div class="fori-pop-inner nofade">
-      <a class="fori-close" href="#fori-home">&times;</a>
-      <div class="fori-pop-title tight">Prompt</div>
-      <div class="fori-note">비밀번호를 입력해 주세요</div>
-      <div class="fori-dots">○○○○</div>
-      <div class="fori-keys">
-        <a href="#fori-w2">1</a><a href="#fori-w2">2</a><a href="#fori-w2">3</a>
-        <a href="#fori-k2">4</a><a href="#fori-w2">5</a><a href="#fori-w2">6</a>
-        <a href="#fori-w2">7</a><a href="#fori-w2">8</a><a href="#fori-w2">9</a>
-        <a class="zero" href="#fori-w2">0</a>
+  <div class="pori-pop" id="pori-k1">
+    <div class="pori-pop-inner nofade">
+      <a class="pori-close" href="#pori-home">&times;</a>
+      <div class="pori-pop-title tight">Prompt</div>
+      <div class="pori-note">비밀번호를 입력해 주세요</div>
+      <div class="pori-dots">○○○○</div>
+      <div class="pori-keys">
+        <a href="#pori-w2">1</a><a href="#pori-w2">2</a><a href="#pori-w2">3</a>
+        <a href="#pori-k2">4</a><a href="#pori-w2">5</a><a href="#pori-w2">6</a>
+        <a href="#pori-w2">7</a><a href="#pori-w2">8</a><a href="#pori-w2">9</a>
+        <a class="zero" href="#pori-w2">0</a>
       </div>
     </div>
   </div>
 
   <!-- 비밀번호 2 -->
-  <div class="fori-pop" id="fori-k2">
-    <div class="fori-pop-inner nofade">
-      <a class="fori-close" href="#fori-home">&times;</a>
-      <div class="fori-pop-title tight">Prompt</div>
-      <div class="fori-note">비밀번호를 입력해 주세요</div>
-      <div class="fori-dots"><b>●</b>○○○</div>
-      <div class="fori-keys">
-        <a href="#fori-w3">1</a><a href="#fori-w3">2</a><a href="#fori-w3">3</a>
-        <a href="#fori-k3">4</a><a href="#fori-w3">5</a><a href="#fori-w3">6</a>
-        <a href="#fori-w3">7</a><a href="#fori-w3">8</a><a href="#fori-w3">9</a>
-        <a class="zero" href="#fori-w3">0</a>
+  <div class="pori-pop" id="pori-k2">
+    <div class="pori-pop-inner nofade">
+      <a class="pori-close" href="#pori-home">&times;</a>
+      <div class="pori-pop-title tight">Prompt</div>
+      <div class="pori-note">비밀번호를 입력해 주세요</div>
+      <div class="pori-dots"><b>●</b>○○○</div>
+      <div class="pori-keys">
+        <a href="#pori-w3">1</a><a href="#pori-w3">2</a><a href="#pori-w3">3</a>
+        <a href="#pori-k3">4</a><a href="#pori-w3">5</a><a href="#pori-w3">6</a>
+        <a href="#pori-w3">7</a><a href="#pori-w3">8</a><a href="#pori-w3">9</a>
+        <a class="zero" href="#pori-w3">0</a>
       </div>
     </div>
   </div>
 
   <!-- 비밀번호 3 -->
-  <div class="fori-pop" id="fori-k3">
-    <div class="fori-pop-inner nofade">
-      <a class="fori-close" href="#fori-home">&times;</a>
-      <div class="fori-pop-title tight">Prompt</div>
-      <div class="fori-note">비밀번호를 입력해 주세요</div>
-      <div class="fori-dots"><b>●●</b>○○</div>
-      <div class="fori-keys">
-        <a href="#fori-w4">1</a><a href="#fori-w4">2</a><a href="#fori-w4">3</a>
-        <a href="#fori-k4">4</a><a href="#fori-w4">5</a><a href="#fori-w4">6</a>
-        <a href="#fori-w4">7</a><a href="#fori-w4">8</a><a href="#fori-w4">9</a>
-        <a class="zero" href="#fori-w4">0</a>
+  <div class="pori-pop" id="pori-k3">
+    <div class="pori-pop-inner nofade">
+      <a class="pori-close" href="#pori-home">&times;</a>
+      <div class="pori-pop-title tight">Prompt</div>
+      <div class="pori-note">비밀번호를 입력해 주세요</div>
+      <div class="pori-dots"><b>●●</b>○○</div>
+      <div class="pori-keys">
+        <a href="#pori-w4">1</a><a href="#pori-w4">2</a><a href="#pori-w4">3</a>
+        <a href="#pori-k4">4</a><a href="#pori-w4">5</a><a href="#pori-w4">6</a>
+        <a href="#pori-w4">7</a><a href="#pori-w4">8</a><a href="#pori-w4">9</a>
+        <a class="zero" href="#pori-w4">0</a>
       </div>
     </div>
   </div>
 
   <!-- 비밀번호 4 -->
-  <div class="fori-pop" id="fori-k4">
-    <div class="fori-pop-inner nofade">
-      <a class="fori-close" href="#fori-home">&times;</a>
-      <div class="fori-pop-title tight">Prompt</div>
-      <div class="fori-note">비밀번호를 입력해 주세요</div>
-      <div class="fori-dots"><b>●●●</b>○</div>
-      <div class="fori-keys">
-        <a href="#fori-x">1</a><a href="#fori-x">2</a><a href="#fori-x">3</a>
-        <a href="#fori-ng">4</a><a href="#fori-x">5</a><a href="#fori-x">6</a>
-        <a href="#fori-x">7</a><a href="#fori-x">8</a><a href="#fori-x">9</a>
-        <a class="zero" href="#fori-x">0</a>
+  <div class="pori-pop" id="pori-k4">
+    <div class="pori-pop-inner nofade">
+      <a class="pori-close" href="#pori-home">&times;</a>
+      <div class="pori-pop-title tight">Prompt</div>
+      <div class="pori-note">비밀번호를 입력해 주세요</div>
+      <div class="pori-dots"><b>●●●</b>○</div>
+      <div class="pori-keys">
+        <a href="#pori-x">1</a><a href="#pori-x">2</a><a href="#pori-x">3</a>
+        <a href="#pori-ng">4</a><a href="#pori-x">5</a><a href="#pori-x">6</a>
+        <a href="#pori-x">7</a><a href="#pori-x">8</a><a href="#pori-x">9</a>
+        <a class="zero" href="#pori-x">0</a>
       </div>
     </div>
   </div>
 
   <!-- 틀린 경로 2 -->
-  <div class="fori-pop" id="fori-w2">
-    <div class="fori-pop-inner nofade">
-      <a class="fori-close" href="#fori-home">&times;</a>
-      <div class="fori-pop-title tight">Prompt</div>
-      <div class="fori-note">비밀번호를 입력해 주세요</div>
-      <div class="fori-dots"><b>●</b>○○○</div>
-      <div class="fori-keys">
-        <a href="#fori-w3">1</a><a href="#fori-w3">2</a><a href="#fori-w3">3</a>
-        <a href="#fori-w3">4</a><a href="#fori-w3">5</a><a href="#fori-w3">6</a>
-        <a href="#fori-w3">7</a><a href="#fori-w3">8</a><a href="#fori-w3">9</a>
-        <a class="zero" href="#fori-w3">0</a>
+  <div class="pori-pop" id="pori-w2">
+    <div class="pori-pop-inner nofade">
+      <a class="pori-close" href="#pori-home">&times;</a>
+      <div class="pori-pop-title tight">Prompt</div>
+      <div class="pori-note">비밀번호를 입력해 주세요</div>
+      <div class="pori-dots"><b>●</b>○○○</div>
+      <div class="pori-keys">
+        <a href="#pori-w3">1</a><a href="#pori-w3">2</a><a href="#pori-w3">3</a>
+        <a href="#pori-w3">4</a><a href="#pori-w3">5</a><a href="#pori-w3">6</a>
+        <a href="#pori-w3">7</a><a href="#pori-w3">8</a><a href="#pori-w3">9</a>
+        <a class="zero" href="#pori-w3">0</a>
       </div>
     </div>
   </div>
 
   <!-- 틀린 경로 3 -->
-  <div class="fori-pop" id="fori-w3">
-    <div class="fori-pop-inner nofade">
-      <a class="fori-close" href="#fori-home">&times;</a>
-      <div class="fori-pop-title tight">Prompt</div>
-      <div class="fori-note">비밀번호를 입력해 주세요</div>
-      <div class="fori-dots"><b>●●</b>○○</div>
-      <div class="fori-keys">
-        <a href="#fori-w4">1</a><a href="#fori-w4">2</a><a href="#fori-w4">3</a>
-        <a href="#fori-w4">4</a><a href="#fori-w4">5</a><a href="#fori-w4">6</a>
-        <a href="#fori-w4">7</a><a href="#fori-w4">8</a><a href="#fori-w4">9</a>
-        <a class="zero" href="#fori-w4">0</a>
+  <div class="pori-pop" id="pori-w3">
+    <div class="pori-pop-inner nofade">
+      <a class="pori-close" href="#pori-home">&times;</a>
+      <div class="pori-pop-title tight">Prompt</div>
+      <div class="pori-note">비밀번호를 입력해 주세요</div>
+      <div class="pori-dots"><b>●●</b>○○</div>
+      <div class="pori-keys">
+        <a href="#pori-w4">1</a><a href="#pori-w4">2</a><a href="#pori-w4">3</a>
+        <a href="#pori-w4">4</a><a href="#pori-w4">5</a><a href="#pori-w4">6</a>
+        <a href="#pori-w4">7</a><a href="#pori-w4">8</a><a href="#pori-w4">9</a>
+        <a class="zero" href="#pori-w4">0</a>
       </div>
     </div>
   </div>
 
   <!-- 틀린 경로 4 -->
-  <div class="fori-pop" id="fori-w4">
-    <div class="fori-pop-inner nofade">
-      <a class="fori-close" href="#fori-home">&times;</a>
-      <div class="fori-pop-title tight">Prompt</div>
-      <div class="fori-note">비밀번호를 입력해 주세요</div>
-      <div class="fori-dots"><b>●●●</b>○</div>
-      <div class="fori-keys">
-        <a href="#fori-x">1</a><a href="#fori-x">2</a><a href="#fori-x">3</a>
-        <a href="#fori-x">4</a><a href="#fori-x">5</a><a href="#fori-x">6</a>
-        <a href="#fori-x">7</a><a href="#fori-x">8</a><a href="#fori-x">9</a>
-        <a class="zero" href="#fori-x">0</a>
+  <div class="pori-pop" id="pori-w4">
+    <div class="pori-pop-inner nofade">
+      <a class="pori-close" href="#pori-home">&times;</a>
+      <div class="pori-pop-title tight">Prompt</div>
+      <div class="pori-note">비밀번호를 입력해 주세요</div>
+      <div class="pori-dots"><b>●●●</b>○</div>
+      <div class="pori-keys">
+        <a href="#pori-x">1</a><a href="#pori-x">2</a><a href="#pori-x">3</a>
+        <a href="#pori-x">4</a><a href="#pori-x">5</a><a href="#pori-x">6</a>
+        <a href="#pori-x">7</a><a href="#pori-x">8</a><a href="#pori-x">9</a>
+        <a class="zero" href="#pori-x">0</a>
       </div>
     </div>
   </div>
 
   <!-- 비밀번호 실패 -->
-  <div class="fori-pop" id="fori-x">
-    <div class="fori-pop-inner nofade">
-      <a class="fori-close" href="#fori-home">&times;</a>
-      <div class="fori-pop-title tight">Prompt</div>
-      <div class="fori-note">비밀번호가 올바르지 않습니다</div>
-      <div class="fori-dots">○○○○</div>
-      <div class="fori-keys">
-        <a href="#fori-w2">1</a><a href="#fori-w2">2</a><a href="#fori-w2">3</a>
-        <a href="#fori-k2">4</a><a href="#fori-w2">5</a><a href="#fori-w2">6</a>
-        <a href="#fori-w2">7</a><a href="#fori-w2">8</a><a href="#fori-w2">9</a>
-        <a class="zero" href="#fori-w2">0</a>
+  <div class="pori-pop" id="pori-x">
+    <div class="pori-pop-inner nofade">
+      <a class="pori-close" href="#pori-home">&times;</a>
+      <div class="pori-pop-title tight">Prompt</div>
+      <div class="pori-note">비밀번호가 올바르지 않습니다</div>
+      <div class="pori-dots">○○○○</div>
+      <div class="pori-keys">
+        <a href="#pori-w2">1</a><a href="#pori-w2">2</a><a href="#pori-w2">3</a>
+        <a href="#pori-k2">4</a><a href="#pori-w2">5</a><a href="#pori-w2">6</a>
+        <a href="#pori-w2">7</a><a href="#pori-w2">8</a><a href="#pori-w2">9</a>
+        <a class="zero" href="#pori-w2">0</a>
       </div>
     </div>
   </div>
 
   <!-- Prompt -->
-  <div class="fori-pop" id="fori-ng">
-    <div class="fori-pop-inner nofade">
-      <a class="fori-close" href="#fori-home">&times;</a>
-      <div class="fori-pop-title tight">Prompt</div>
-      <div class="fori-note" id="fori-copy-note">사진을 누르면 프롬프트가 복사됩니다</div>
-      <div class="fori-grid">
-        <button class="fori-thumb" type="button" onclick="foriCopy(this)" data-prompt="boy, 1.5::aged up::, short hair, light blue hair, hair between eyes, long low ponytail, 1.5::long ponytail::, tied hair, pale skin, light green eyes, dark navy military uniform, dark navy peaked cap gold emblem and gold chin strap, white necktie, double-breasted military coat, gold buttons, gold trim, iron cross badge on chest, epaulettes, chest pocket, large gold folded cuffs, black dress shirt, black leather gloves, wide black belt with large gold buckle,"><img src="prompt1.jpg" alt="우주"></button>
-        <button class="fori-thumb" type="button" onclick="foriCopy(this)" data-prompt="girl, light silver hair, long hair, low twintails, black hair ribbon, black hairband, pale skin, light blue eyes, tareme, small breasts, white dress shirt, black necktie, black jacket, black pleated skirt, frilled skirt, bare legs, smile eyes,"><img src="prompt2.jpg" alt="세계"></button>
-        <button class="fori-thumb" type="button" onclick="foriCopy(this)" data-prompt="boy, handsome young man, 2::short hair::, pure orange hair, light orange hair, strawberry blonde hair, messy hair, 2::swept bangs::, pale skin, 3::light blue eyes::, slender build, sharp jawline, white military uniform shirt, short sleeves, black shoulder boards, gold rank stripes, black necktie, gold winged badge, chest insignia, name tag pin, black dress pants, silver wristwatch, pilot uniform, naval officer uniform, light smile,"><img src="prompt3.jpg" alt="3"></button>
-        <button class="fori-thumb" type="button" onclick="foriCopy(this)" data-prompt="girl, black hair, long hair, 1.5::curtained hair, swept bangs::, 2::low ponytail::, 1::silver hairpin on right::, black ribbon, pale skin, gray eyes, 1.5::tareme::, small breasts, black ruffled camisole top with inner layer, white bow details, white layered skirt, black ribbon leg warmers, white hair scrunchies on hand, cute doll-like fashion, expressionless,"><img src="prompt4.jpg" alt="4"></button>
+  <div class="pori-pop" id="pori-ng">
+    <div class="pori-pop-inner nofade">
+      <a class="pori-close" href="#pori-home">&times;</a>
+      <div class="pori-pop-title tight">Prompt</div>
+      <div class="pori-note" id="pori-copy-note">사진을 누르면 프롬프트가 복사됩니다</div>
+      <div class="pori-grid">
+        <button class="pori-thumb" type="button" onclick="poriCopy(this)" data-prompt="boy, 1.5::aged up::, short hair, light blue hair, hair between eyes, long low ponytail, 1.5::long ponytail::, tied hair, pale skin, light green eyes, dark navy military uniform, dark navy peaked cap gold emblem and gold chin strap, white necktie, double-breasted military coat, gold buttons, gold trim, iron cross badge on chest, epaulettes, chest pocket, large gold folded cuffs, black dress shirt, black leather gloves, wide black belt with large gold buckle,"><img src="prompt1.jpg" alt="우주"></button>
+        <button class="pori-thumb" type="button" onclick="poriCopy(this)" data-prompt="girl, light silver hair, long hair, low twintails, black hair ribbon, black hairband, pale skin, light blue eyes, tareme, small breasts, white dress shirt, black necktie, black jacket, black pleated skirt, frilled skirt, bare legs, smile eyes,"><img src="prompt2.jpg" alt="세계"></button>
+        <button class="pori-thumb" type="button" onclick="poriCopy(this)" data-prompt="boy, handsome young man, 2::short hair::, pure orange hair, light orange hair, strawberry blonde hair, messy hair, 2::swept bangs::, pale skin, 3::light blue eyes::, slender build, sharp jawline, white military uniform shirt, short sleeves, black shoulder boards, gold rank stripes, black necktie, gold winged badge, chest insignia, name tag pin, black dress pants, silver wristwatch, pilot uniform, naval officer uniform, light smile,"><img src="prompt3.jpg" alt="3"></button>
+        <button class="pori-thumb" type="button" onclick="poriCopy(this)" data-prompt="girl, black hair, long hair, 1.5::curtained hair, swept bangs::, 2::low ponytail::, 1::silver hairpin on right::, black ribbon, pale skin, gray eyes, 1.5::tareme::, small breasts, black ruffled camisole top with inner layer, white bow details, white layered skirt, black ribbon leg warmers, white hair scrunchies on hand, cute doll-like fashion, expressionless,"><img src="prompt4.jpg" alt="4"></button>
       </div>
     </div>
   </div>
 
   <script>
-    function foriCopy(btn) {
+    function poriCopy(btn) {
       var text = btn.getAttribute("data-prompt");
-      var note = document.getElementById("fori-copy-note");
+      var note = document.getElementById("pori-copy-note");
       var label = "사진을 누르면 프롬프트가 복사됩니다";
       var done = function () {
         note.textContent = "복사되었습니다 𖤐";
         setTimeout(function () { note.textContent = label; }, 1200);
       };
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(done, function () { foriFallback(text, done); });
+        navigator.clipboard.writeText(text).then(done, function () { poriFallback(text, done); });
       } else {
-        foriFallback(text, done);
+        poriFallback(text, done);
       }
     }
 
-    function foriFallback(text, done) {
+    function poriFallback(text, done) {
       var ta = document.createElement("textarea");
       ta.value = text;
       ta.style.position = "fixed";
@@ -602,37 +596,38 @@
       document.body.removeChild(ta);
     }
 
-    var foriBgm = document.getElementById("fori-bgm");
-    var foriBgmBtn = document.getElementById("fori-bgm-btn");
-    var foriBgmStarted = false;
-    foriBgm.volume = 0.5;
+    var poriBgm = document.getElementById("pori-bgm");
+    var poriBgmBtn = document.getElementById("pori-bgm-btn");
+    var poriBgmStarted = false;
+    poriBgm.volume = 0.5;
 
-    function foriBgmStart() {
-      if (foriBgmStarted) return;
-      var played = foriBgm.play();
+    function poriBgmStart() {
+      if (poriBgmStarted) return;
+      var played = poriBgm.play();
       if (played && played.then) {
         played.then(function () {
-          foriBgmStarted = true;
-          foriBgmBtn.classList.add("playing");
+          poriBgmStarted = true;
+          poriBgmBtn.classList.add("playing");
         }, function () {});
       } else {
-        foriBgmStarted = true;
-        foriBgmBtn.classList.add("playing");
+        poriBgmStarted = true;
+        poriBgmBtn.classList.add("playing");
       }
     }
 
-    document.addEventListener("click", foriBgmStart);
-    document.addEventListener("touchstart", foriBgmStart);
+    document.addEventListener("pointerdown", poriBgmStart);
+    document.addEventListener("click", poriBgmStart);
+    document.addEventListener("touchstart", poriBgmStart);
 
-    function foriToggleBgm(e) {
+    function poriToggleBgm(e) {
       e.stopPropagation();
-      foriBgmStarted = true;
-      if (foriBgm.paused) {
-        foriBgm.play();
-        foriBgmBtn.classList.add("playing");
+      poriBgmStarted = true;
+      if (poriBgm.paused) {
+        poriBgm.play();
+        poriBgmBtn.classList.add("playing");
       } else {
-        foriBgm.pause();
-        foriBgmBtn.classList.remove("playing");
+        poriBgm.pause();
+        poriBgmBtn.classList.remove("playing");
       }
     }
   </script>
