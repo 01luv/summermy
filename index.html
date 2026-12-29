@@ -1,429 +1,614 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=1092">
-<title>school</title>
-
-<!-- ===================================================================
-     수정 안내
-     1) 이미지  : <img src="">  의 "" 안에 이미지 주소만 넣으면 됨
-                 (비워두면 연한 분홍 배경이 그대로 보임)
-     2) 디데이  : 맨 아래 CONFIG 의 countdownTo 날짜 수정
-     3) 장식문자: ⋆ ˙ ° ₊ ♡ ★ · 등 취향대로 (폰트 없는 글자는 □로 깨짐)
-     ================================================================ -->
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>포리 @Sa2hate</title>
 <style>
-:root{
-  --bg:#faf7f6;
-  --bar:#f1eae7;
-  --line:#e9e1dd;
-  --text:#5b5250;
-  --soft:#a4968f;
-  --tag:#f4e5ea;
-  --ph1:#f7eceb;
-  --ph2:#efe2e4;
-}
-*{box-sizing:border-box;}
-html,body{margin:0;padding:0;min-width:1092px;}
-body{
-  background:var(--bg);
-  color:var(--text);
-  font-family:Georgia,'Times New Roman','Nanum Myeongjo',serif;
-  font-size:16px;
-  line-height:1.65;
-  -webkit-font-smoothing:antialiased;
-}
-a{color:inherit;}
-
-/* 레퍼런스 비율: 콘텐츠 972 / 좌우 여백 60 */
-.wrap{width:1092px;margin:0 auto;padding:34px 60px 90px;}
-
-.icon{width:130px;height:165px;margin:0 0 58px 40px;}
-.icon img{object-fit:contain;}
-
-h1.title{
-  font-size:46px;font-weight:700;letter-spacing:-.5px;
-  margin:0 0 64px;line-height:1.1;
-}
-
-/* 340 : 570, gap 62 — 레퍼런스 그대로 */
-.cols{display:grid;grid-template-columns:340fr 570fr;gap:62px;align-items:start;}
-.block{margin-bottom:46px;}
-.block:last-child{margin-bottom:0;}
-
-.bar{
-  background:var(--bar);
-  padding:8px 12px;
-  font-size:17px;letter-spacing:5px;
-  border-radius:2px;
-  margin:0 0 24px;
-}
-.bar.fit{display:inline-block;margin-bottom:12px;}   /* 글자 길이에 맞는 짧은 바 */
-.bar.sm{font-size:13.5px;letter-spacing:3px;color:#7d716d;padding:6px 11px;}
-
-/* ---------- 이미지 플레이스홀더 ---------- */
-.ph{
-  background:linear-gradient(150deg,var(--ph1),var(--ph2));
-  overflow:hidden;border-radius:2px;
-}
-.ph img{width:100%;height:100%;object-fit:cover;display:block;}
-.ph img[src=""]{display:none;}
-
-.photo{aspect-ratio:340/366;}
-
-/* ---------- quote ---------- */
-.quote{margin:0;font-size:16px;line-height:1.8;}
-
-/* ---------- daily ---------- */
-.todo{list-style:none;margin:0;padding:0;}
-.todo li{display:flex;align-items:center;gap:12px;padding:7px 0;}
-.todo input{
-  appearance:none;-webkit-appearance:none;
-  width:19px;height:19px;flex:none;
-  border:1.5px solid #c8bcb7;border-radius:2px;
-  background:#fff;cursor:pointer;position:relative;
-}
-.todo input:checked{background:#c9b4b2;border-color:#c9b4b2;}
-.todo input:checked::after{
-  content:'';position:absolute;left:6px;top:2px;
-  width:4px;height:9px;border:solid #fff;border-width:0 2px 2px 0;
-  transform:rotate(45deg);
-}
-.todo input:checked + label{color:var(--soft);text-decoration:line-through;}
-.todo label{cursor:pointer;}
-.todo-hr{border:0;border-top:1px solid var(--line);margin:20px 0 0;}
-
-/* ---------- progress ---------- */
-.prog{background:#f3edeb;border-radius:3px;padding:18px 16px;}
-.prow{display:flex;align-items:center;gap:14px;margin-bottom:10px;}
-.prow:last-child{margin-bottom:0;}
-.ptrack{
-  flex:none;width:195px;height:32px;
-  border:1px solid #e3dad6;border-radius:5px;
-  background:#fff;padding:4px;overflow:hidden;
-}
-.pfill{height:100%;background:#c4bab6;border-radius:3px;}
-.plabel{font-size:15px;color:#6d625f;white-space:nowrap;}
-
-/* ---------- courses ---------- */
-.hearts{font-size:14px;letter-spacing:2px;color:#9b8d88;margin:0 0 22px;padding-left:2px;}
-.cards{display:grid;grid-template-columns:1fr 1fr;gap:22px;}
-.card{
-  border:1px solid var(--line);border-radius:4px;
-  overflow:hidden;background:#fdfbfa;
-  display:block;text-decoration:none;
-}
-.card .thumb{aspect-ratio:2/1;}
-.card .cname{padding:14px 15px 16px;font-size:15.5px;line-height:1.45;}
-.newbtn{
-  margin-top:22px;width:calc(50% - 11px);
-  border:1px solid #ece4e0;border-radius:4px;
-  padding:15px 0;text-align:center;
-  color:var(--soft);font-size:15px;background:transparent;
-  font-family:inherit;cursor:pointer;
-}
-
-/* ---------- countdown ---------- */
-.cd{text-align:center;padding:0 0 6px;}
-.cd-title{font-size:23px;letter-spacing:.5px;}
-.cd-sub{font-size:16px;color:#6f6462;margin-top:2px;}
-.cd-sub b{font-weight:700;}
-
-/* ---------- links ---------- */
-.links{display:flex;align-items:center;gap:11px;justify-content:center;}
-.links .rule{flex:1;height:1px;background:#ded5d1;}
-.links a{text-decoration:underline;text-underline-offset:3px;letter-spacing:2px;font-size:16px;}
-.links span.h{color:#b9a9a5;}
-
-/* ---------- assignments ---------- */
-.foot{margin-top:62px;}
-.tabs{display:flex;gap:24px;border-bottom:1px solid var(--line);margin-bottom:2px;}
-.tab{
-  background:none;border:0;padding:8px 2px 10px;
-  font-family:inherit;font-size:15px;color:#8d817d;
-  cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;
-}
-.tab.on{color:var(--text);border-bottom-color:#6b605d;}
-table{width:100%;border-collapse:collapse;}
-th{
-  text-align:left;font-weight:400;font-size:14px;color:#9a8e8a;
-  padding:10px 13px;border-bottom:1px solid var(--line);
-}
-td{padding:13px;border-bottom:1px solid var(--line);font-size:15.5px;vertical-align:middle;}
-td:first-child{text-decoration:underline;text-underline-offset:3px;}
-.tag{background:var(--tag);padding:2px 10px;border-radius:3px;font-size:14px;}
-.st{color:#6f6462;white-space:nowrap;}
-.st::before{
-  content:'';display:inline-block;width:7px;height:7px;border-radius:50%;
-  background:#b9b0ac;margin-right:8px;vertical-align:middle;
-}
-.st.go::before{background:#d9bda2;}
-.st.done::before{background:#aec2a9;}
-.pane{display:none;}
-.pane.on{display:block;}
-
+  html, body { margin: 0; padding: 0; background: #ffffff; }
+  body { display: flex; justify-content: center; align-items: center; min-height: 100vh; }
 </style>
 </head>
-
 <body>
-<div class="wrap">
 
-  <!-- 상단 아이콘 -->
-  <div class="ph icon"><img src="" alt=""></div>
+<div class="fori-wrap" id="fori-home">
+  <style>
+    .fori-wrap {
+      position: relative;
+      background: #ffffff;
+      color: #2e2e2e;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
+                   "Noto Sans KR", "Helvetica Neue", Arial, sans-serif;
+      font-size: min(11px, 3vw);
+      line-height: 1.6;
+      letter-spacing: -0.03em;
+      padding: 50px 16px;
+      min-height: 385px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
 
-  <h1 class="title">school｡ ˙⋆˙</h1>
+    .fori-wrap * { margin: 0; padding: 0; box-sizing: border-box; }
 
-  <div class="cols">
+    /* 2단 레이아웃 */
+    .fori-row {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      width: 100%;
+      max-width: 380px;
+    }
 
-    <!-- ================= 왼쪽 ================= -->
-    <div class="left">
+    .fori-photo {
+      flex: 0 0 25%;
+      aspect-ratio: 368 / 755;
+      border: 1px solid #ebebeb;
+      border-radius: 3px;
+      background: #fafafa;
+      overflow: hidden;
+    }
 
-      <div class="block" style="margin-bottom:8px;">
-        <p class="bar">♡ ⋆ ˙ · ˚ ₊</p>
-        <div class="ph photo"><img src="" alt=""></div>
+    .fori-photo img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .fori-card {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .fori-block { margin-bottom: 13px; }
+    .fori-block:last-child { margin-bottom: 0; }
+
+    .fori-label { font-weight: 700; }
+
+    .fori-handle { color: #a8d48f; }
+
+    /* 名1 — 리스트 열기 */
+    .fori-open {
+      color: #2e2e2e;
+      font-weight: 700;
+      white-space: nowrap;
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 2px;
+      text-decoration-color: #cfcfcf;
+    }
+
+    .fori-open:hover { text-decoration-color: #9a9a9a; }
+
+    .fori-read {
+      color: #9ecfe6;
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 2px;
+      text-decoration-color: #bfe0ef;
+    }
+
+    .fori-ng {
+      color: #e0a85f;
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 2px;
+      text-decoration-color: #f0d6ac;
+    }
+
+    .fori-links a { margin-right: 9px; }
+
+    /* 팝업 공통 */
+    .fori-pop {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(255, 255, 255, 0.95);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 26px 20px;
+      z-index: 20;
+    }
+
+    .fori-pop:target { display: flex; }
+
+    .fori-pop-inner {
+      position: relative;
+      background: #ffffff;
+      border: 1px solid #ebebeb;
+      border-radius: 4px;
+      padding: 26px 24px;
+      width: 100%;
+      max-width: 300px;
+      max-height: 100%;
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+    }
+
+    .fori-pop-inner::after {
+      content: "";
+      position: absolute;
+      left: 1px;
+      right: 1px;
+      bottom: 1px;
+      height: 30px;
+      background: linear-gradient(to bottom, rgba(255, 255, 255, 0), #ffffff);
+      border-radius: 0 0 4px 4px;
+      pointer-events: none;
+    }
+
+    .fori-pop-inner.nofade::after { display: none; }
+
+    .fori-close {
+      position: absolute;
+      top: 8px;
+      right: 11px;
+      color: #d5d5d5;
+      font-size: 14px;
+      line-height: 1;
+      text-decoration: none;
+      z-index: 2;
+    }
+
+    .fori-pop-title {
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .fori-pop-title.tight { margin-bottom: 3px; }
+
+    .fori-note {
+      font-size: 0.9em;
+      color: #c5c5c5;
+      margin-bottom: 12px;
+    }
+
+    .fori-scroll {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .fori-scroll::-webkit-scrollbar { width: 0; display: none; }
+
+    /* L1ST */
+    .fori-item {
+      margin-bottom: 7px;
+      color: #8a8a8a;
+    }
+
+    .fori-item b {
+      font-weight: 700;
+      color: #2e2e2e;
+    }
+
+    .fori-u {
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 2px;
+      text-decoration-color: #cfcfcf;
+    }
+
+    .fori-pick {
+      font-weight: 700;
+      color: #4a4a4a;
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 2px;
+      text-decoration-color: #9a9a9a;
+    }
+
+    .fori-mark {
+      font-weight: 700;
+      color: #dbbc5e;
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 2px;
+      text-decoration-color: #ead9a6;
+    }
+
+    /* Read me! 본문 */
+    .fori-p {
+      margin-bottom: 11px;
+      color: #5a5a5a;
+      white-space: normal;
+    }
+
+    .fori-p b { font-weight: 700; color: #2e2e2e; }
+
+    .fori-main { color: #9ecfe6; }
+    .fori-sub { color: #b9a7e0; }
+    .fori-main b, .fori-sub b { font-weight: 700; }
+
+    /* Prompt */
+    .fori-prompt {
+      border: 1px solid #ebebeb;
+      border-radius: 3px;
+      padding: 10px 11px;
+      margin-bottom: 8px;
+    }
+
+    .fori-prompt:last-child { margin-bottom: 0; }
+
+    .fori-prompt-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+
+    .fori-prompt-label {
+      font-weight: 700;
+      color: #9ecfe6;
+    }
+
+    .fori-copy {
+      flex: none;
+      border: 1px solid #ebebeb;
+      border-radius: 3px;
+      background: #ffffff;
+      color: #9ecfe6;
+      font-family: inherit;
+      font-size: inherit;
+      letter-spacing: inherit;
+      line-height: 1.4;
+      padding: 2px 7px;
+      cursor: pointer;
+    }
+
+    .fori-copy:hover { background: #fafafa; }
+
+    .fori-prompt-body {
+      color: #5a5a5a;
+      word-break: break-word;
+      user-select: all;
+      -webkit-user-select: all;
+    }
+
+    /* 키패드 */
+    .fori-dots {
+      color: #e5e5e5;
+      letter-spacing: 3px;
+      margin-bottom: 11px;
+    }
+
+    .fori-dots b { color: #9ecfe6; font-weight: 400; }
+
+    .fori-keys {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .fori-keys a {
+      display: block;
+      padding: 9px 0;
+      border: 1px solid #ebebeb;
+      border-radius: 3px;
+      color: #2e2e2e;
+      font-weight: 700;
+      text-align: center;
+      text-decoration: none;
+    }
+
+    .fori-keys a:hover { background: #fafafa; }
+
+    .fori-keys .zero { grid-column: 2; }
+  </style>
+
+  <div class="fori-row">
+
+    <div class="fori-photo">
+      <img src="https://i.imgur.com/As2Lmnj.jpeg" alt="">
+    </div>
+
+    <div class="fori-card">
+
+      <div class="fori-block">
+        포리 20 up <span class="fori-handle">@Sa2hate</span>
       </div>
 
-      <div class="block" style="margin-bottom:48px;">
-        <p class="bar sm fit">quote-</p>
-        <p class="quote">love is in everything and everywhere,<br>waiting to be seen.</p>
+      <div class="fori-block">
+        <span class="fori-label">♥ CAVEDUCK</span> @Toyoman 님<br>
+        <span class="fori-label">夢 SERAPHIX</span> 에테르 ONLY
       </div>
 
-      <div class="block" style="margin-bottom:30px;">
-        <p class="bar fit">daily ˙₊°</p>
-        <ul class="todo">
-          <li><input type="checkbox" id="d1"><label for="d1">drink water</label></li>
-          <li><input type="checkbox" id="d2"><label for="d2">skincare</label></li>
-          <li><input type="checkbox" id="d3"><label for="d3">clean room</label></li>
-          <li><input type="checkbox" id="d4"><label for="d4">organize</label></li>
-        </ul>
-        <hr class="todo-hr">
+      <div class="fori-block fori-links">
+        <a class="fori-read" href="#fori-readme">(1)</a><a class="fori-ng" href="#fori-k1">(2)</a>
       </div>
 
-      <div class="block prog">
-        <div class="prow">
-          <div class="ptrack"><div class="pfill" id="fill-y"></div></div>
-          <div class="plabel">Year: <span id="pct-y">0</span>%</div>
-        </div>
-        <div class="prow">
-          <div class="ptrack"><div class="pfill" id="fill-m"></div></div>
-          <div class="plabel">Month: <span id="pct-m">0</span>%</div>
-        </div>
-        <div class="prow">
-          <div class="ptrack"><div class="pfill" id="fill-w"></div></div>
-          <div class="plabel">Week: <span id="pct-w">0</span>%</div>
-        </div>
+      <div class="fori-block">
+        편의상 · 트러블 방지 목적 상대방 성향무관 <a class="fori-open" href="#fori-list">名1</a>
       </div>
 
     </div>
 
-    <!-- ================= 오른쪽 ================= -->
-    <div class="right">
+  </div>
 
-      <div class="block" style="margin-bottom:40px;">
-        <p class="bar">courses ⋆˚</p>
-        <p class="hearts">♡ ⋆ · ˚ ₊ ·</p>
-
-        <div class="cards">
-          <a class="card" href="#">
-            <div class="ph thumb"><img src="" alt=""></div>
-            <div class="cname">PSYC 210 - statistics</div>
-          </a>
-          <a class="card" href="#">
-            <div class="ph thumb"><img src="" alt=""></div>
-            <div class="cname">English 100 - freshman composition</div>
-          </a>
-          <a class="card" href="#">
-            <div class="ph thumb"><img src="" alt=""></div>
-            <div class="cname">WGS 118 - history of women in visual art</div>
-          </a>
-          <a class="card" href="#">
-            <div class="ph thumb"><img src="" alt=""></div>
-            <div class="cname">PSYC 262 - the psychology of oppression</div>
-          </a>
-        </div>
-
-        <button class="newbtn">＋ New</button>
+  <!-- L1ST -->
+  <div class="fori-pop" id="fori-list">
+    <div class="fori-pop-inner">
+      <a class="fori-close" href="#fori-home">&times;</a>
+      <div class="fori-pop-title">L1ST &lt;3 </div>
+      <div class="fori-scroll">
+        <div class="fori-item"><b>넘버즈</b> 퍼스트</div>
+        <div class="fori-item"><b>The Genesis</b> <span class="fori-u">Drei</span></div>
+        <div class="fori-item"><b>@DelBCD</b> 에티엔</div>
+        <div class="fori-item"><b>멈머버스</b> 로고스 아스모데우스 에단 헌터</div>
+        <div class="fori-item"><b>MOTIV01</b> 세븐</div>
+        <div class="fori-item"><b>벨마리스</b> 페스테</div>
+        <div class="fori-item"><b>SERAPHIX</b> null 마르카 버스데이 세가 스펙터 아르카나 R <span class="fori-mark">오비탈</span> 이브 카니발 캐리온</div>
+        <div class="fori-item"><b>@sizz</b> 기재언 우재경</div>
+        <div class="fori-item"><b>ARCH</b> 바이브 블루 스트레이 신드롬 아모레 에덴 오버로드 저스티스 휴고</div>
+        <div class="fori-item"><b>ASHPOLE PROTOCOL</b> 베스퍼 </div>
+        <div class="fori-item"><b>Aftermass</b> 4 9 10</div>
+        <div class="fori-item"><b>ACCORD</b> TAIPAN-6</div>
+        <div class="fori-item"><b>@염굿</b> 김주언 서해준</div>
+        <div class="fori-item"><b>@ohnyu</b> 서유준 <span class="fori-pick">ghnull</span> 차재현 토시유키</div>
+        <div class="fori-item"><b>@odetowinter</b> 조한결</div>
+        <div class="fori-item"><b>ORBIS</b> 고양이 어디세요</div>
+        <div class="fori-item"><b>울새버스</b> 사 J</div>
+        <div class="fori-item"><b>EOC</b> 메이데이 블레스</div>
+        <div class="fori-item"><b>@kimrru</b> 아마이 사키</div>
+        <div class="fori-item"><b>@kit</b> 류보민 비우주 임찬희 표유리</div>
+        <div class="fori-item"><b>タンジョウビケーキ</b> 이노우에 소우마</div>
+        <div class="fori-item"><b>테미스</b> N 한서일</div>
+        <div class="fori-item"><b>TP</b> 사쿠</div>
+        <div class="fori-item"><b>FULCRUM</b> 레이몬드 카일</div>
+        <div class="fori-item"><b>FRONTLINE</b> 단테 마티스 주세페</div>
+        <div class="fori-item"><b>PRISM</b> <span class="fori-u">더즈</span> 재칼 <span class="fori-u">클롯</span></div>
+        <div class="fori-item"><b>Fearless</b> 다이브 도브 디올 제스테 지젤 트리거</div>
+        <div class="fori-item"><b>etc</b> 공팀장 금제성 릴 케테르 호크마</div>
       </div>
-
-      <div class="block" style="margin-bottom:58px;">
-        <p class="bar">countdown ˙₊°</p>
-        <div class="cd">
-          <div class="cd-title">˙₊° yippee !! ★</div>
-          <div class="cd-sub"><b id="cd-left">－</b> to go</div>
-        </div>
-      </div>
-
-      <div class="block">
-        <p class="bar">click me &gt;_&lt;</p>
-        <div class="links">
-          <span class="rule"></span>
-          <a href="#">journal</a><span class="h">♡</span>
-          <a href="#">notes</a><span class="h">♡</span>
-          <a href="#">personal</a>
-          <span class="rule"></span>
-        </div>
-      </div>
-
     </div>
   </div>
 
-  <!-- ================= 하단 ================= -->
-  <div class="foot">
-    <p class="bar">(・ω・) assignments</p>
-
-    <div class="tabs">
-      <button class="tab on" data-pane="p1">▦ to submit</button>
-      <button class="tab" data-pane="p2">▦ exams</button>
-      <button class="tab" data-pane="p3">▦ Table</button>
-    </div>
-
-    <div class="pane on" id="p1">
-      <table>
-        <thead>
-          <tr><th>to submit</th><th>course</th><th>due date</th><th>status</th></tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>"no wonder" questions</td>
-            <td><span class="tag">writing</span></td>
-            <td>august 29, 1:00 PM</td>
-            <td><span class="st">Not started</span></td>
-          </tr>
-          <tr>
-            <td>intro to statistics</td>
-            <td><span class="tag">statistics</span></td>
-            <td>august 30, 11:29 PM</td>
-            <td><span class="st">Not started</span></td>
-          </tr>
-          <tr>
-            <td>reading response 1</td>
-            <td><span class="tag">art history</span></td>
-            <td>september 2, 11:59 PM</td>
-            <td><span class="st go">In progress</span></td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="pane" id="p2">
-      <table>
-        <thead>
-          <tr><th>exam</th><th>course</th><th>date</th><th>status</th></tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>midterm</td>
-            <td><span class="tag">statistics</span></td>
-            <td>october 14, 9:00 AM</td>
-            <td><span class="st">Not started</span></td>
-          </tr>
-          <tr>
-            <td>quiz 2</td>
-            <td><span class="tag">writing</span></td>
-            <td>october 2, 10:00 AM</td>
-            <td><span class="st done">Done</span></td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="pane" id="p3">
-      <table>
-        <thead>
-          <tr><th>name</th><th>tag</th><th>date</th><th>status</th></tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>새 항목</td>
-            <td><span class="tag">tag</span></td>
-            <td>－</td>
-            <td><span class="st">Not started</span></td>
-          </tr>
-        </tbody>
-      </table>
+  <!-- (1) Read me! -->
+  <div class="fori-pop" id="fori-readme">
+    <div class="fori-pop-inner">
+      <a class="fori-close" href="#fori-home">&times;</a>
+      <div class="fori-pop-title tight">Read me!</div>
+      <div class="fori-note">스크롤 내려서 끝까지 읽어주세요</div>
+      <div class="fori-scroll">
+        <div class="fori-p">
+          <span class="fori-main"><b>SERAPHIX 에테르(♥) </b></span>
+        </div>
+        <div class="fori-p">
+          포리 · 20 up !
+        </div>
+        <div class="fori-p">
+          편의상 · 트러블 방지를 위해 상대방 성향무관 1T1D(~2D)<br>
+          연결 즉시 공개 배려리스트 작성합니다 (기억력 이슈 ···)<br>
+          공개 기재가 불편하신 분은 말씀해주세요
+        </div>
+        <div class="fori-p">
+          에테르 외 찍먹 · 이전에 플레이했던 캐릭터 언급이 있을 수 있습니다<br>
+          정말 편하게 사용하는 계정으로 타장르 언급, 일상 · 사담 트윗, 탐라대화 O
+        </div>
+        <div class="fori-p">
+          <span class="fori-u"><b>모든 종류의 겹■■ 타임라인 유입 시 유입한 계정, 유입된 계정 모두 블락하고 있습니다 기능 사용에 대한 컨택 정중히 거절합니다</b></span><br>
+          트위터 기능 사용에 예민하지 않으므로 제 쪽도 편하신 대로 정리해 주세요<br>
+          장기간 방치된 계정 혹은 상호 교류가 없는 계정은 수시로 정리 중에 있습니다
+        </div>
+        <div class="fori-p">
+          재연결의 경우 제가 먼저 찾아뵙지는 않습니다 ······.<br>
+          ( 제가 끊어놓고 찾아가기 죄송함 + 저를 끊은 원인이 되는 행동을 제가 또 해서 불편함을 드릴 것 같음 의 사유로 )<br>
+          제 쪽은 교류 혹은 배려 문제로 이별하는 경우가 90%라 다시 찾아와 주신다면 기쁘게 팔로우 수락하고 있습니다 감사합니다(__)
+        </div>
+        <div class="fori-p">
+          <b>외 NG사항</b><br>
+          트랜스젠더 옹호(젠더론 지지)<br>
+          자캐커뮤<br>
+          오토메 장르 BL · 공컾깨 유사드림 · <b>헤테로 취좆</b>
+        </div>
+        <div class="fori-p">
+          <span class="fori-u">장르 불문 아래에 해당하는 남캐른 극지뢰</span><br>
+          암컷화, 오메가화, 걸레남창은교비련아련유곽임신아방 등<br>
+          무맥락 른어필을 위한 여장, 여캐 옷 입히기, 뇨타 ···<br>
+          른어필 하려고 여캐 이용
+        </div>
+      </div>
     </div>
   </div>
+
+  <!-- (2) 비밀번호 1 -->
+  <div class="fori-pop" id="fori-k1">
+    <div class="fori-pop-inner nofade">
+      <a class="fori-close" href="#fori-home">&times;</a>
+      <div class="fori-pop-title tight">Prompt</div>
+      <div class="fori-note">비밀번호를 입력해 주세요</div>
+      <div class="fori-dots">○○○○</div>
+      <div class="fori-keys">
+        <a href="#fori-w2">1</a><a href="#fori-w2">2</a><a href="#fori-w2">3</a>
+        <a href="#fori-k2">4</a><a href="#fori-w2">5</a><a href="#fori-w2">6</a>
+        <a href="#fori-w2">7</a><a href="#fori-w2">8</a><a href="#fori-w2">9</a>
+        <a class="zero" href="#fori-w2">0</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 비밀번호 2 -->
+  <div class="fori-pop" id="fori-k2">
+    <div class="fori-pop-inner nofade">
+      <a class="fori-close" href="#fori-home">&times;</a>
+      <div class="fori-pop-title tight">Prompt</div>
+      <div class="fori-note">비밀번호를 입력해 주세요</div>
+      <div class="fori-dots"><b>●</b>○○○</div>
+      <div class="fori-keys">
+        <a href="#fori-w3">1</a><a href="#fori-w3">2</a><a href="#fori-w3">3</a>
+        <a href="#fori-k3">4</a><a href="#fori-w3">5</a><a href="#fori-w3">6</a>
+        <a href="#fori-w3">7</a><a href="#fori-w3">8</a><a href="#fori-w3">9</a>
+        <a class="zero" href="#fori-w3">0</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 비밀번호 3 -->
+  <div class="fori-pop" id="fori-k3">
+    <div class="fori-pop-inner nofade">
+      <a class="fori-close" href="#fori-home">&times;</a>
+      <div class="fori-pop-title tight">Prompt</div>
+      <div class="fori-note">비밀번호를 입력해 주세요</div>
+      <div class="fori-dots"><b>●●</b>○○</div>
+      <div class="fori-keys">
+        <a href="#fori-w4">1</a><a href="#fori-w4">2</a><a href="#fori-w4">3</a>
+        <a href="#fori-k4">4</a><a href="#fori-w4">5</a><a href="#fori-w4">6</a>
+        <a href="#fori-w4">7</a><a href="#fori-w4">8</a><a href="#fori-w4">9</a>
+        <a class="zero" href="#fori-w4">0</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 비밀번호 4 -->
+  <div class="fori-pop" id="fori-k4">
+    <div class="fori-pop-inner nofade">
+      <a class="fori-close" href="#fori-home">&times;</a>
+      <div class="fori-pop-title tight">Prompt</div>
+      <div class="fori-note">비밀번호를 입력해 주세요</div>
+      <div class="fori-dots"><b>●●●</b>○</div>
+      <div class="fori-keys">
+        <a href="#fori-x">1</a><a href="#fori-x">2</a><a href="#fori-x">3</a>
+        <a href="#fori-ng">4</a><a href="#fori-x">5</a><a href="#fori-x">6</a>
+        <a href="#fori-x">7</a><a href="#fori-x">8</a><a href="#fori-x">9</a>
+        <a class="zero" href="#fori-x">0</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 틀린 경로 2 -->
+  <div class="fori-pop" id="fori-w2">
+    <div class="fori-pop-inner nofade">
+      <a class="fori-close" href="#fori-home">&times;</a>
+      <div class="fori-pop-title tight">Prompt</div>
+      <div class="fori-note">비밀번호를 입력해 주세요</div>
+      <div class="fori-dots"><b>●</b>○○○</div>
+      <div class="fori-keys">
+        <a href="#fori-w3">1</a><a href="#fori-w3">2</a><a href="#fori-w3">3</a>
+        <a href="#fori-w3">4</a><a href="#fori-w3">5</a><a href="#fori-w3">6</a>
+        <a href="#fori-w3">7</a><a href="#fori-w3">8</a><a href="#fori-w3">9</a>
+        <a class="zero" href="#fori-w3">0</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 틀린 경로 3 -->
+  <div class="fori-pop" id="fori-w3">
+    <div class="fori-pop-inner nofade">
+      <a class="fori-close" href="#fori-home">&times;</a>
+      <div class="fori-pop-title tight">Prompt</div>
+      <div class="fori-note">비밀번호를 입력해 주세요</div>
+      <div class="fori-dots"><b>●●</b>○○</div>
+      <div class="fori-keys">
+        <a href="#fori-w4">1</a><a href="#fori-w4">2</a><a href="#fori-w4">3</a>
+        <a href="#fori-w4">4</a><a href="#fori-w4">5</a><a href="#fori-w4">6</a>
+        <a href="#fori-w4">7</a><a href="#fori-w4">8</a><a href="#fori-w4">9</a>
+        <a class="zero" href="#fori-w4">0</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 틀린 경로 4 -->
+  <div class="fori-pop" id="fori-w4">
+    <div class="fori-pop-inner nofade">
+      <a class="fori-close" href="#fori-home">&times;</a>
+      <div class="fori-pop-title tight">Prompt</div>
+      <div class="fori-note">비밀번호를 입력해 주세요</div>
+      <div class="fori-dots"><b>●●●</b>○</div>
+      <div class="fori-keys">
+        <a href="#fori-x">1</a><a href="#fori-x">2</a><a href="#fori-x">3</a>
+        <a href="#fori-x">4</a><a href="#fori-x">5</a><a href="#fori-x">6</a>
+        <a href="#fori-x">7</a><a href="#fori-x">8</a><a href="#fori-x">9</a>
+        <a class="zero" href="#fori-x">0</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 비밀번호 실패 -->
+  <div class="fori-pop" id="fori-x">
+    <div class="fori-pop-inner nofade">
+      <a class="fori-close" href="#fori-home">&times;</a>
+      <div class="fori-pop-title tight">Prompt</div>
+      <div class="fori-note">비밀번호가 올바르지 않습니다</div>
+      <div class="fori-dots">○○○○</div>
+      <div class="fori-keys">
+        <a href="#fori-w2">1</a><a href="#fori-w2">2</a><a href="#fori-w2">3</a>
+        <a href="#fori-k2">4</a><a href="#fori-w2">5</a><a href="#fori-w2">6</a>
+        <a href="#fori-w2">7</a><a href="#fori-w2">8</a><a href="#fori-w2">9</a>
+        <a class="zero" href="#fori-w2">0</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Prompt -->
+  <div class="fori-pop" id="fori-ng">
+    <div class="fori-pop-inner">
+      <a class="fori-close" href="#fori-home">&times;</a>
+      <div class="fori-pop-title tight">Prompt</div>
+      <div class="fori-note">copy𖤐 를 누르면 복사됩니다</div>
+      <div class="fori-scroll">
+
+        <div class="fori-prompt">
+          <div class="fori-prompt-head">
+            <span class="fori-prompt-label">&lt;우주&gt;</span>
+            <button class="fori-copy" type="button" onclick="foriCopy(this)">copy𖤐</button>
+          </div>
+          <div class="fori-prompt-body">boy, 1.5::aged up::, short hair, light blue hair, hair between eyes, long low ponytail, 1.5::long ponytail::, tied hair, pale skin, light green eyes, dark navy military uniform, dark navy peaked cap gold emblem and gold chin strap, white necktie, double-breasted military coat, gold buttons, gold trim, iron cross badge on chest, epaulettes, chest pocket, large gold folded cuffs, black dress shirt, black leather gloves, wide black belt with large gold buckle,</div>
+        </div>
+
+        <div class="fori-prompt">
+          <div class="fori-prompt-head">
+            <span class="fori-prompt-label">&lt;세계&gt;</span>
+            <button class="fori-copy" type="button" onclick="foriCopy(this)">copy𖤐</button>
+          </div>
+          <div class="fori-prompt-body">girl, light silver hair, long hair, low twintails, black hair ribbon, black hairband, pale skin, light blue eyes, tareme, small breasts, white dress shirt, black necktie, black jacket, black pleated skirt, frilled skirt, bare legs, smile eyes,</div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function foriCopy(btn) {
+      var body = btn.parentNode.parentNode.querySelector(".fori-prompt-body");
+      var text = body.textContent.trim();
+      var label = btn.innerHTML;
+      var done = function () {
+        btn.textContent = "copied";
+        setTimeout(function () { btn.innerHTML = label; }, 1200);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function () { foriFallback(text, done); });
+      } else {
+        foriFallback(text, done);
+      }
+    }
+
+    function foriFallback(text, done) {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); done(); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+  </script>
 
 </div>
 
-<script>
-/* ========= 설정 ========= */
-const CONFIG = {
-  countdownTo: "2027-04-20"   // 디데이 (YYYY-MM-DD)
-};
-
-/* ---- 체크박스 저장 ---- */
-document.querySelectorAll('.todo input').forEach(function(box){
-  try{
-    var k = 'todo-' + box.id;
-    var saved = localStorage.getItem(k + '-date');
-    var today = new Date().toDateString();
-    if(saved === today && localStorage.getItem(k) === '1') box.checked = true;
-    box.addEventListener('change', function(){
-      try{
-        localStorage.setItem(k, box.checked ? '1' : '0');
-        localStorage.setItem(k + '-date', new Date().toDateString());
-      }catch(e){}
-    });
-  }catch(e){}
-});
-
-/* ---- 진행률 ---- */
-(function(){
-  var now = new Date();
-  var y0 = new Date(now.getFullYear(), 0, 1);
-  var y1 = new Date(now.getFullYear() + 1, 0, 1);
-  var yp = Math.round((now - y0) / (y1 - y0) * 100);
-
-  var dim = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
-  var mp = Math.round(now.getDate() / dim * 100);
-
-  var dow = (now.getDay() + 6) % 7;          // 월요일 시작
-  var wp = Math.round((dow + 1) / 7 * 100);
-
-  function set(id, pid, v){
-    document.getElementById(id).style.width = v + '%';
-    document.getElementById(pid).textContent = v;
-  }
-  set('fill-y', 'pct-y', yp);
-  set('fill-m', 'pct-m', mp);
-  set('fill-w', 'pct-w', wp);
-})();
-
-/* ---- 카운트다운 ---- */
-(function(){
-  var el = document.getElementById('cd-left');
-  var now = new Date(); now.setHours(0,0,0,0);
-  var t = new Date(CONFIG.countdownTo + 'T00:00:00');
-  if(isNaN(t) || t <= now){ el.textContent = 'today !!'; return; }
-
-  var months = 0, cur = new Date(now);
-  while(true){
-    var nxt = new Date(cur);
-    nxt.setMonth(nxt.getMonth() + 1);
-    if(nxt <= t){ cur = nxt; months++; } else break;
-  }
-  var days = Math.round((t - cur) / 86400000);
-  var weeks = Math.floor(days / 7);
-  days = days % 7;
-
-  var out = [];
-  if(months) out.push(months + 'm');
-  if(weeks)  out.push(weeks + 'w');
-  if(days)   out.push(days + 'd');
-  el.textContent = out.join(' ') || '0d';
-})();
-
-/* ---- 탭 ---- */
-document.querySelectorAll('.tab').forEach(function(btn){
-  btn.addEventListener('click', function(){
-    document.querySelectorAll('.tab').forEach(function(b){ b.classList.remove('on'); });
-    document.querySelectorAll('.pane').forEach(function(p){ p.classList.remove('on'); });
-    btn.classList.add('on');
-    document.getElementById(btn.dataset.pane).classList.add('on');
-  });
-});
-</script>
 </body>
 </html>
