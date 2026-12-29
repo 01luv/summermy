@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=1092">
 <title>school</title>
 
 <!-- ===================================================================
@@ -10,7 +10,7 @@
      1) 이미지  : <img src="">  의 "" 안에 이미지 주소만 넣으면 됨
                  (비워두면 연한 분홍 배경이 그대로 보임)
      2) 디데이  : 맨 아래 CONFIG 의 countdownTo 날짜 수정
-     3) 글/표   : 본문 글자 그대로 고쳐 쓰면 됨
+     3) 장식문자: ⋆ ˙ ° ₊ ♡ ★ · 등 취향대로 (폰트 없는 글자는 □로 깨짐)
      ================================================================ -->
 
 <style>
@@ -25,44 +25,42 @@
   --ph2:#efe2e4;
 }
 *{box-sizing:border-box;}
-html,body{margin:0;padding:0;}
+html,body{margin:0;padding:0;min-width:1092px;}
 body{
   background:var(--bg);
   color:var(--text);
   font-family:Georgia,'Times New Roman','Nanum Myeongjo',serif;
-  font-size:15px;
+  font-size:16px;
   line-height:1.65;
   -webkit-font-smoothing:antialiased;
 }
 a{color:inherit;}
 
-.wrap{max-width:900px;margin:0 auto;padding:34px 30px 90px;}
+/* 레퍼런스 비율: 콘텐츠 972 / 좌우 여백 60 */
+.wrap{width:1092px;margin:0 auto;padding:34px 60px 90px;}
 
-.icon{
-  width:88px;height:88px;object-fit:contain;
-  display:block;margin:0 0 26px 30px;
-}
-.icon[src=""]{
-  background:linear-gradient(140deg,var(--ph1),var(--ph2));
-  border-radius:50%;
-}
+.icon{width:130px;height:165px;margin:0 0 58px 40px;}
+.icon img{object-fit:contain;}
 
 h1.title{
-  font-size:40px;font-weight:700;letter-spacing:-.5px;
-  margin:0 0 32px;
+  font-size:46px;font-weight:700;letter-spacing:-.5px;
+  margin:0 0 64px;line-height:1.1;
 }
 
-.cols{display:grid;grid-template-columns:1fr 1.45fr;gap:32px;align-items:start;}
-.block{margin-bottom:30px;}
+/* 340 : 570, gap 62 — 레퍼런스 그대로 */
+.cols{display:grid;grid-template-columns:340fr 570fr;gap:62px;align-items:start;}
+.block{margin-bottom:46px;}
+.block:last-child{margin-bottom:0;}
 
 .bar{
   background:var(--bar);
-  padding:5px 11px;
-  font-size:16px;letter-spacing:5px;
+  padding:8px 12px;
+  font-size:17px;letter-spacing:5px;
   border-radius:2px;
-  margin:0 0 14px;
+  margin:0 0 24px;
 }
-.bar.sm{font-size:13px;letter-spacing:3px;color:#7d716d;}
+.bar.fit{display:inline-block;margin-bottom:12px;}   /* 글자 길이에 맞는 짧은 바 */
+.bar.sm{font-size:13.5px;letter-spacing:3px;color:#7d716d;padding:6px 11px;}
 
 /* ---------- 이미지 플레이스홀더 ---------- */
 .ph{
@@ -72,112 +70,99 @@ h1.title{
 .ph img{width:100%;height:100%;object-fit:cover;display:block;}
 .ph img[src=""]{display:none;}
 
-.photo{aspect-ratio:3/3.6;}
+.photo{aspect-ratio:340/366;}
 
 /* ---------- quote ---------- */
-.quote{margin:0;font-size:15px;line-height:1.75;}
+.quote{margin:0;font-size:16px;line-height:1.8;}
 
 /* ---------- daily ---------- */
 .todo{list-style:none;margin:0;padding:0;}
-.todo li{
-  display:flex;align-items:center;gap:10px;
-  padding:5px 0;border-bottom:1px solid transparent;
-}
+.todo li{display:flex;align-items:center;gap:12px;padding:7px 0;}
 .todo input{
   appearance:none;-webkit-appearance:none;
-  width:17px;height:17px;flex:none;
+  width:19px;height:19px;flex:none;
   border:1.5px solid #c8bcb7;border-radius:2px;
   background:#fff;cursor:pointer;position:relative;
 }
 .todo input:checked{background:#c9b4b2;border-color:#c9b4b2;}
 .todo input:checked::after{
-  content:'';position:absolute;left:5px;top:1px;
+  content:'';position:absolute;left:6px;top:2px;
   width:4px;height:9px;border:solid #fff;border-width:0 2px 2px 0;
   transform:rotate(45deg);
 }
 .todo input:checked + label{color:var(--soft);text-decoration:line-through;}
 .todo label{cursor:pointer;}
-.todo-hr{border:0;border-top:1px solid var(--line);margin:14px 0 0;}
+.todo-hr{border:0;border-top:1px solid var(--line);margin:20px 0 0;}
 
 /* ---------- progress ---------- */
-.prog{background:#f5efed;border-radius:3px;padding:16px 15px;}
-.prow{display:flex;align-items:center;gap:13px;margin-bottom:9px;}
+.prog{background:#f3edeb;border-radius:3px;padding:18px 16px;}
+.prow{display:flex;align-items:center;gap:14px;margin-bottom:10px;}
 .prow:last-child{margin-bottom:0;}
 .ptrack{
-  flex:none;width:195px;height:26px;
-  border:1px solid #e3dad6;border-radius:4px;
-  background:#fff;padding:3px;overflow:hidden;
+  flex:none;width:195px;height:32px;
+  border:1px solid #e3dad6;border-radius:5px;
+  background:#fff;padding:4px;overflow:hidden;
 }
-.pfill{height:100%;background:#c4bab6;border-radius:2px;}
-.plabel{font-size:14px;color:#6d625f;white-space:nowrap;}
+.pfill{height:100%;background:#c4bab6;border-radius:3px;}
+.plabel{font-size:15px;color:#6d625f;white-space:nowrap;}
 
 /* ---------- courses ---------- */
-.hearts{font-size:13px;letter-spacing:2px;color:#9b8d88;margin:0 0 12px;padding-left:2px;}
-.cards{display:grid;grid-template-columns:1fr 1fr;gap:13px;}
+.hearts{font-size:14px;letter-spacing:2px;color:#9b8d88;margin:0 0 22px;padding-left:2px;}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:22px;}
 .card{
   border:1px solid var(--line);border-radius:4px;
   overflow:hidden;background:#fdfbfa;
   display:block;text-decoration:none;
 }
-.card .thumb{height:120px;}
-.card .cname{padding:11px 13px 13px;font-size:14.5px;line-height:1.45;}
+.card .thumb{aspect-ratio:2/1;}
+.card .cname{padding:14px 15px 16px;font-size:15.5px;line-height:1.45;}
 .newbtn{
-  margin-top:13px;width:calc(50% - 6.5px);
-  border:1px dashed #ded4d0;border-radius:4px;
-  padding:13px 0;text-align:center;
-  color:var(--soft);font-size:14px;background:transparent;
+  margin-top:22px;width:calc(50% - 11px);
+  border:1px solid #ece4e0;border-radius:4px;
+  padding:15px 0;text-align:center;
+  color:var(--soft);font-size:15px;background:transparent;
   font-family:inherit;cursor:pointer;
 }
 
 /* ---------- countdown ---------- */
-.cd{text-align:center;padding:4px 0 10px;}
-.cd-title{font-size:21px;letter-spacing:.5px;}
-.cd-sub{font-size:15px;color:#6f6462;margin-top:2px;}
+.cd{text-align:center;padding:0 0 6px;}
+.cd-title{font-size:23px;letter-spacing:.5px;}
+.cd-sub{font-size:16px;color:#6f6462;margin-top:2px;}
 .cd-sub b{font-weight:700;}
 
 /* ---------- links ---------- */
-.links{display:flex;align-items:center;gap:10px;justify-content:center;}
+.links{display:flex;align-items:center;gap:11px;justify-content:center;}
 .links .rule{flex:1;height:1px;background:#ded5d1;}
-.links a{
-  text-decoration:underline;text-underline-offset:3px;
-  letter-spacing:2px;font-size:15px;
-}
+.links a{text-decoration:underline;text-underline-offset:3px;letter-spacing:2px;font-size:16px;}
 .links span.h{color:#b9a9a5;}
 
 /* ---------- assignments ---------- */
-.tabs{display:flex;gap:22px;border-bottom:1px solid var(--line);margin-bottom:2px;}
+.foot{margin-top:62px;}
+.tabs{display:flex;gap:24px;border-bottom:1px solid var(--line);margin-bottom:2px;}
 .tab{
-  background:none;border:0;padding:7px 2px 9px;
-  font-family:inherit;font-size:14.5px;color:#8d817d;
+  background:none;border:0;padding:8px 2px 10px;
+  font-family:inherit;font-size:15px;color:#8d817d;
   cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;
 }
 .tab.on{color:var(--text);border-bottom-color:#6b605d;}
 table{width:100%;border-collapse:collapse;}
 th{
-  text-align:left;font-weight:400;font-size:13.5px;color:#9a8e8a;
-  padding:9px 12px;border-bottom:1px solid var(--line);
+  text-align:left;font-weight:400;font-size:14px;color:#9a8e8a;
+  padding:10px 13px;border-bottom:1px solid var(--line);
 }
-td{padding:11px 12px;border-bottom:1px solid var(--line);font-size:14.5px;vertical-align:middle;}
+td{padding:13px;border-bottom:1px solid var(--line);font-size:15.5px;vertical-align:middle;}
 td:first-child{text-decoration:underline;text-underline-offset:3px;}
-.tag{background:var(--tag);padding:2px 9px;border-radius:3px;font-size:13.5px;}
+.tag{background:var(--tag);padding:2px 10px;border-radius:3px;font-size:14px;}
 .st{color:#6f6462;white-space:nowrap;}
 .st::before{
   content:'';display:inline-block;width:7px;height:7px;border-radius:50%;
-  background:#b9b0ac;margin-right:7px;vertical-align:middle;
+  background:#b9b0ac;margin-right:8px;vertical-align:middle;
 }
 .st.go::before{background:#d9bda2;}
 .st.done::before{background:#aec2a9;}
 .pane{display:none;}
 .pane.on{display:block;}
 
-@media (max-width:720px){
-  .wrap{padding:26px 20px 70px;}
-  .cols{grid-template-columns:1fr;gap:26px;}
-  h1.title{font-size:32px;}
-  .ptrack{width:150px;}
-  .newbtn{width:100%;}
-  .icon{margin-left:6px;}
-}
 </style>
 </head>
 
@@ -185,27 +170,27 @@ td:first-child{text-decoration:underline;text-underline-offset:3px;}
 <div class="wrap">
 
   <!-- 상단 아이콘 -->
-  <img class="icon" src="" alt="">
+  <div class="ph icon"><img src="" alt=""></div>
 
-  <h1 class="title">school｡ ˙9ᥫ˙</h1>
+  <h1 class="title">school｡ ˙⋆˙</h1>
 
   <div class="cols">
 
     <!-- ================= 왼쪽 ================= -->
     <div class="left">
 
-      <div class="block">
-        <p class="bar">ᝰ ..×.. ᏋᏕ ♡</p>
+      <div class="block" style="margin-bottom:8px;">
+        <p class="bar">♡ ⋆ ˙ · ˚ ₊</p>
         <div class="ph photo"><img src="" alt=""></div>
       </div>
 
-      <div class="block">
-        <p class="bar sm">quote-</p>
+      <div class="block" style="margin-bottom:48px;">
+        <p class="bar sm fit">quote-</p>
         <p class="quote">love is in everything and everywhere,<br>waiting to be seen.</p>
       </div>
 
-      <div class="block">
-        <p class="bar">daily ˙+°˙</p>
+      <div class="block" style="margin-bottom:30px;">
+        <p class="bar fit">daily ˙₊°</p>
         <ul class="todo">
           <li><input type="checkbox" id="d1"><label for="d1">drink water</label></li>
           <li><input type="checkbox" id="d2"><label for="d2">skincare</label></li>
@@ -235,9 +220,9 @@ td:first-child{text-decoration:underline;text-underline-offset:3px;}
     <!-- ================= 오른쪽 ================= -->
     <div class="right">
 
-      <div class="block">
-        <p class="bar">courses - ᠥᥫ</p>
-        <p class="hearts">♡ ᝰ ⊃ ･ ⌒ 3</p>
+      <div class="block" style="margin-bottom:40px;">
+        <p class="bar">courses ⋆˚</p>
+        <p class="hearts">♡ ⋆ · ˚ ₊ ·</p>
 
         <div class="cards">
           <a class="card" href="#">
@@ -261,10 +246,10 @@ td:first-child{text-decoration:underline;text-underline-offset:3px;}
         <button class="newbtn">＋ New</button>
       </div>
 
-      <div class="block">
-        <p class="bar">countdown ˙+°˙</p>
+      <div class="block" style="margin-bottom:58px;">
+        <p class="bar">countdown ˙₊°</p>
         <div class="cd">
-          <div class="cd-title">˙+° yippee !! ★</div>
+          <div class="cd-title">˙₊° yippee !! ★</div>
           <div class="cd-sub"><b id="cd-left">－</b> to go</div>
         </div>
       </div>
@@ -284,7 +269,7 @@ td:first-child{text-decoration:underline;text-underline-offset:3px;}
   </div>
 
   <!-- ================= 하단 ================= -->
-  <div class="block" style="margin-top:14px;">
+  <div class="foot">
     <p class="bar">(・ω・) assignments</p>
 
     <div class="tabs">
