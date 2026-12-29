@@ -263,6 +263,26 @@
       object-fit: cover;
     }
 
+    /* 배경음악 버튼 */
+    .fori-bgm-btn {
+      position: absolute;
+      right: 12px;
+      bottom: 10px;
+      z-index: 5;
+      border: none;
+      background: none;
+      color: #d5d5d5;
+      font-family: inherit;
+      font-size: 1.2em;
+      line-height: 1;
+      padding: 4px;
+      cursor: pointer;
+    }
+
+    .fori-bgm-btn:hover { color: #9ecfe6; }
+
+    .fori-bgm-btn.playing { color: #9ecfe6; }
+
     /* 키패드 */
     .fori-dots {
       color: #e5e5e5;
@@ -322,6 +342,9 @@
     </div>
 
   </div>
+
+  <audio id="fori-bgm" src="bgm.m4a" loop preload="auto"></audio>
+  <button class="fori-bgm-btn" id="fori-bgm-btn" type="button" onclick="foriToggleBgm(event)" aria-label="음악 재생 / 정지">&#9834;</button>
 
   <!-- L1ST -->
   <div class="fori-pop" id="fori-list">
@@ -577,6 +600,40 @@
       ta.select();
       try { document.execCommand("copy"); done(); } catch (e) {}
       document.body.removeChild(ta);
+    }
+
+    var foriBgm = document.getElementById("fori-bgm");
+    var foriBgmBtn = document.getElementById("fori-bgm-btn");
+    var foriBgmStarted = false;
+    foriBgm.volume = 0.5;
+
+    function foriBgmStart() {
+      if (foriBgmStarted) return;
+      var played = foriBgm.play();
+      if (played && played.then) {
+        played.then(function () {
+          foriBgmStarted = true;
+          foriBgmBtn.classList.add("playing");
+        }, function () {});
+      } else {
+        foriBgmStarted = true;
+        foriBgmBtn.classList.add("playing");
+      }
+    }
+
+    document.addEventListener("click", foriBgmStart);
+    document.addEventListener("touchstart", foriBgmStart);
+
+    function foriToggleBgm(e) {
+      e.stopPropagation();
+      foriBgmStarted = true;
+      if (foriBgm.paused) {
+        foriBgm.play();
+        foriBgmBtn.classList.add("playing");
+      } else {
+        foriBgm.pause();
+        foriBgmBtn.classList.remove("playing");
+      }
     }
   </script>
 
