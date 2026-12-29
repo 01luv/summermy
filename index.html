@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>school</title>
+
+<!-- ===================================================================
+     수정 안내
+     1) 이미지  : <img src="">  의 "" 안에 이미지 주소만 넣으면 됨
+                 (비워두면 연한 분홍 배경이 그대로 보임)
+     2) 디데이  : 맨 아래 CONFIG 의 countdownTo 날짜 수정
+     3) 글/표   : 본문 글자 그대로 고쳐 쓰면 됨
+     ================================================================ -->
+
+<style>
+:root{
+  --bg:#faf7f6;
+  --bar:#f1eae7;
+  --line:#e9e1dd;
+  --text:#5b5250;
+  --soft:#a4968f;
+  --tag:#f4e5ea;
+  --ph1:#f7eceb;
+  --ph2:#efe2e4;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:Georgia,'Times New Roman','Nanum Myeongjo',serif;
+  font-size:15px;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit;}
+
+.wrap{max-width:900px;margin:0 auto;padding:34px 30px 90px;}
+
+.icon{
+  width:88px;height:88px;object-fit:contain;
+  display:block;margin:0 0 26px 30px;
+}
+.icon[src=""]{
+  background:linear-gradient(140deg,var(--ph1),var(--ph2));
+  border-radius:50%;
+}
+
+h1.title{
+  font-size:40px;font-weight:700;letter-spacing:-.5px;
+  margin:0 0 32px;
+}
+
+.cols{display:grid;grid-template-columns:1fr 1.45fr;gap:32px;align-items:start;}
+.block{margin-bottom:30px;}
+
+.bar{
+  background:var(--bar);
+  padding:5px 11px;
+  font-size:16px;letter-spacing:5px;
+  border-radius:2px;
+  margin:0 0 14px;
+}
+.bar.sm{font-size:13px;letter-spacing:3px;color:#7d716d;}
+
+/* ---------- 이미지 플레이스홀더 ---------- */
+.ph{
+  background:linear-gradient(150deg,var(--ph1),var(--ph2));
+  overflow:hidden;border-radius:2px;
+}
+.ph img{width:100%;height:100%;object-fit:cover;display:block;}
+.ph img[src=""]{display:none;}
+
+.photo{aspect-ratio:3/3.6;}
+
+/* ---------- quote ---------- */
+.quote{margin:0;font-size:15px;line-height:1.75;}
+
+/* ---------- daily ---------- */
+.todo{list-style:none;margin:0;padding:0;}
+.todo li{
+  display:flex;align-items:center;gap:10px;
+  padding:5px 0;border-bottom:1px solid transparent;
+}
+.todo input{
+  appearance:none;-webkit-appearance:none;
+  width:17px;height:17px;flex:none;
+  border:1.5px solid #c8bcb7;border-radius:2px;
+  background:#fff;cursor:pointer;position:relative;
+}
+.todo input:checked{background:#c9b4b2;border-color:#c9b4b2;}
+.todo input:checked::after{
+  content:'';position:absolute;left:5px;top:1px;
+  width:4px;height:9px;border:solid #fff;border-width:0 2px 2px 0;
+  transform:rotate(45deg);
+}
+.todo input:checked + label{color:var(--soft);text-decoration:line-through;}
+.todo label{cursor:pointer;}
+.todo-hr{border:0;border-top:1px solid var(--line);margin:14px 0 0;}
+
+/* ---------- progress ---------- */
+.prog{background:#f5efed;border-radius:3px;padding:16px 15px;}
+.prow{display:flex;align-items:center;gap:13px;margin-bottom:9px;}
+.prow:last-child{margin-bottom:0;}
+.ptrack{
+  flex:none;width:195px;height:26px;
+  border:1px solid #e3dad6;border-radius:4px;
+  background:#fff;padding:3px;overflow:hidden;
+}
+.pfill{height:100%;background:#c4bab6;border-radius:2px;}
+.plabel{font-size:14px;color:#6d625f;white-space:nowrap;}
+
+/* ---------- courses ---------- */
+.hearts{font-size:13px;letter-spacing:2px;color:#9b8d88;margin:0 0 12px;padding-left:2px;}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:13px;}
+.card{
+  border:1px solid var(--line);border-radius:4px;
+  overflow:hidden;background:#fdfbfa;
+  display:block;text-decoration:none;
+}
+.card .thumb{height:120px;}
+.card .cname{padding:11px 13px 13px;font-size:14.5px;line-height:1.45;}
+.newbtn{
+  margin-top:13px;width:calc(50% - 6.5px);
+  border:1px dashed #ded4d0;border-radius:4px;
+  padding:13px 0;text-align:center;
+  color:var(--soft);font-size:14px;background:transparent;
+  font-family:inherit;cursor:pointer;
+}
+
+/* ---------- countdown ---------- */
+.cd{text-align:center;padding:4px 0 10px;}
+.cd-title{font-size:21px;letter-spacing:.5px;}
+.cd-sub{font-size:15px;color:#6f6462;margin-top:2px;}
+.cd-sub b{font-weight:700;}
+
+/* ---------- links ---------- */
+.links{display:flex;align-items:center;gap:10px;justify-content:center;}
+.links .rule{flex:1;height:1px;background:#ded5d1;}
+.links a{
+  text-decoration:underline;text-underline-offset:3px;
+  letter-spacing:2px;font-size:15px;
+}
+.links span.h{color:#b9a9a5;}
+
+/* ---------- assignments ---------- */
+.tabs{display:flex;gap:22px;border-bottom:1px solid var(--line);margin-bottom:2px;}
+.tab{
+  background:none;border:0;padding:7px 2px 9px;
+  font-family:inherit;font-size:14.5px;color:#8d817d;
+  cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;
+}
+.tab.on{color:var(--text);border-bottom-color:#6b605d;}
+table{width:100%;border-collapse:collapse;}
+th{
+  text-align:left;font-weight:400;font-size:13.5px;color:#9a8e8a;
+  padding:9px 12px;border-bottom:1px solid var(--line);
+}
+td{padding:11px 12px;border-bottom:1px solid var(--line);font-size:14.5px;vertical-align:middle;}
+td:first-child{text-decoration:underline;text-underline-offset:3px;}
+.tag{background:var(--tag);padding:2px 9px;border-radius:3px;font-size:13.5px;}
+.st{color:#6f6462;white-space:nowrap;}
+.st::before{
+  content:'';display:inline-block;width:7px;height:7px;border-radius:50%;
+  background:#b9b0ac;margin-right:7px;vertical-align:middle;
+}
+.st.go::before{background:#d9bda2;}
+.st.done::before{background:#aec2a9;}
+.pane{display:none;}
+.pane.on{display:block;}
+
+@media (max-width:720px){
+  .wrap{padding:26px 20px 70px;}
+  .cols{grid-template-columns:1fr;gap:26px;}
+  h1.title{font-size:32px;}
+  .ptrack{width:150px;}
+  .newbtn{width:100%;}
+  .icon{margin-left:6px;}
+}
+</style>
+</head>
+
+<body>
+<div class="wrap">
+
+  <!-- 상단 아이콘 -->
+  <img class="icon" src="" alt="">
+
+  <h1 class="title">school｡ ˙9ᥫ˙</h1>
+
+  <div class="cols">
+
+    <!-- ================= 왼쪽 ================= -->
+    <div class="left">
+
+      <div class="block">
+        <p class="bar">ᝰ ..×.. ᏋᏕ ♡</p>
+        <div class="ph photo"><img src="" alt=""></div>
+      </div>
+
+      <div class="block">
+        <p class="bar sm">quote-</p>
+        <p class="quote">love is in everything and everywhere,<br>waiting to be seen.</p>
+      </div>
+
+      <div class="block">
+        <p class="bar">daily ˙+°˙</p>
+        <ul class="todo">
+          <li><input type="checkbox" id="d1"><label for="d1">drink water</label></li>
+          <li><input type="checkbox" id="d2"><label for="d2">skincare</label></li>
+          <li><input type="checkbox" id="d3"><label for="d3">clean room</label></li>
+          <li><input type="checkbox" id="d4"><label for="d4">organize</label></li>
+        </ul>
+        <hr class="todo-hr">
+      </div>
+
+      <div class="block prog">
+        <div class="prow">
+          <div class="ptrack"><div class="pfill" id="fill-y"></div></div>
+          <div class="plabel">Year: <span id="pct-y">0</span>%</div>
+        </div>
+        <div class="prow">
+          <div class="ptrack"><div class="pfill" id="fill-m"></div></div>
+          <div class="plabel">Month: <span id="pct-m">0</span>%</div>
+        </div>
+        <div class="prow">
+          <div class="ptrack"><div class="pfill" id="fill-w"></div></div>
+          <div class="plabel">Week: <span id="pct-w">0</span>%</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ================= 오른쪽 ================= -->
+    <div class="right">
+
+      <div class="block">
+        <p class="bar">courses - ᠥᥫ</p>
+        <p class="hearts">♡ ᝰ ⊃ ･ ⌒ 3</p>
+
+        <div class="cards">
+          <a class="card" href="#">
+            <div class="ph thumb"><img src="" alt=""></div>
+            <div class="cname">PSYC 210 - statistics</div>
+          </a>
+          <a class="card" href="#">
+            <div class="ph thumb"><img src="" alt=""></div>
+            <div class="cname">English 100 - freshman composition</div>
+          </a>
+          <a class="card" href="#">
+            <div class="ph thumb"><img src="" alt=""></div>
+            <div class="cname">WGS 118 - history of women in visual art</div>
+          </a>
+          <a class="card" href="#">
+            <div class="ph thumb"><img src="" alt=""></div>
+            <div class="cname">PSYC 262 - the psychology of oppression</div>
+          </a>
+        </div>
+
+        <button class="newbtn">＋ New</button>
+      </div>
+
+      <div class="block">
+        <p class="bar">countdown ˙+°˙</p>
+        <div class="cd">
+          <div class="cd-title">˙+° yippee !! ★</div>
+          <div class="cd-sub"><b id="cd-left">－</b> to go</div>
+        </div>
+      </div>
+
+      <div class="block">
+        <p class="bar">click me &gt;_&lt;</p>
+        <div class="links">
+          <span class="rule"></span>
+          <a href="#">journal</a><span class="h">♡</span>
+          <a href="#">notes</a><span class="h">♡</span>
+          <a href="#">personal</a>
+          <span class="rule"></span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ================= 하단 ================= -->
+  <div class="block" style="margin-top:14px;">
+    <p class="bar">(・ω・) assignments</p>
+
+    <div class="tabs">
+      <button class="tab on" data-pane="p1">▦ to submit</button>
+      <button class="tab" data-pane="p2">▦ exams</button>
+      <button class="tab" data-pane="p3">▦ Table</button>
+    </div>
+
+    <div class="pane on" id="p1">
+      <table>
+        <thead>
+          <tr><th>to submit</th><th>course</th><th>due date</th><th>status</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>"no wonder" questions</td>
+            <td><span class="tag">writing</span></td>
+            <td>august 29, 1:00 PM</td>
+            <td><span class="st">Not started</span></td>
+          </tr>
+          <tr>
+            <td>intro to statistics</td>
+            <td><span class="tag">statistics</span></td>
+            <td>august 30, 11:29 PM</td>
+            <td><span class="st">Not started</span></td>
+          </tr>
+          <tr>
+            <td>reading response 1</td>
+            <td><span class="tag">art history</span></td>
+            <td>september 2, 11:59 PM</td>
+            <td><span class="st go">In progress</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="pane" id="p2">
+      <table>
+        <thead>
+          <tr><th>exam</th><th>course</th><th>date</th><th>status</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>midterm</td>
+            <td><span class="tag">statistics</span></td>
+            <td>october 14, 9:00 AM</td>
+            <td><span class="st">Not started</span></td>
+          </tr>
+          <tr>
+            <td>quiz 2</td>
+            <td><span class="tag">writing</span></td>
+            <td>october 2, 10:00 AM</td>
+            <td><span class="st done">Done</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="pane" id="p3">
+      <table>
+        <thead>
+          <tr><th>name</th><th>tag</th><th>date</th><th>status</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>새 항목</td>
+            <td><span class="tag">tag</span></td>
+            <td>－</td>
+            <td><span class="st">Not started</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<script>
+/* ========= 설정 ========= */
+const CONFIG = {
+  countdownTo: "2027-04-20"   // 디데이 (YYYY-MM-DD)
+};
+
+/* ---- 체크박스 저장 ---- */
+document.querySelectorAll('.todo input').forEach(function(box){
+  try{
+    var k = 'todo-' + box.id;
+    var saved = localStorage.getItem(k + '-date');
+    var today = new Date().toDateString();
+    if(saved === today && localStorage.getItem(k) === '1') box.checked = true;
+    box.addEventListener('change', function(){
+      try{
+        localStorage.setItem(k, box.checked ? '1' : '0');
+        localStorage.setItem(k + '-date', new Date().toDateString());
+      }catch(e){}
+    });
+  }catch(e){}
+});
+
+/* ---- 진행률 ---- */
+(function(){
+  var now = new Date();
+  var y0 = new Date(now.getFullYear(), 0, 1);
+  var y1 = new Date(now.getFullYear() + 1, 0, 1);
+  var yp = Math.round((now - y0) / (y1 - y0) * 100);
+
+  var dim = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
+  var mp = Math.round(now.getDate() / dim * 100);
+
+  var dow = (now.getDay() + 6) % 7;          // 월요일 시작
+  var wp = Math.round((dow + 1) / 7 * 100);
+
+  function set(id, pid, v){
+    document.getElementById(id).style.width = v + '%';
+    document.getElementById(pid).textContent = v;
+  }
+  set('fill-y', 'pct-y', yp);
+  set('fill-m', 'pct-m', mp);
+  set('fill-w', 'pct-w', wp);
+})();
+
+/* ---- 카운트다운 ---- */
+(function(){
+  var el = document.getElementById('cd-left');
+  var now = new Date(); now.setHours(0,0,0,0);
+  var t = new Date(CONFIG.countdownTo + 'T00:00:00');
+  if(isNaN(t) || t <= now){ el.textContent = 'today !!'; return; }
+
+  var months = 0, cur = new Date(now);
+  while(true){
+    var nxt = new Date(cur);
+    nxt.setMonth(nxt.getMonth() + 1);
+    if(nxt <= t){ cur = nxt; months++; } else break;
+  }
+  var days = Math.round((t - cur) / 86400000);
+  var weeks = Math.floor(days / 7);
+  days = days % 7;
+
+  var out = [];
+  if(months) out.push(months + 'm');
+  if(weeks)  out.push(weeks + 'w');
+  if(days)   out.push(days + 'd');
+  el.textContent = out.join(' ') || '0d';
+})();
+
+/* ---- 탭 ---- */
+document.querySelectorAll('.tab').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    document.querySelectorAll('.tab').forEach(function(b){ b.classList.remove('on'); });
+    document.querySelectorAll('.pane').forEach(function(p){ p.classList.remove('on'); });
+    btn.classList.add('on');
+    document.getElementById(btn.dataset.pane).classList.add('on');
+  });
+});
+</script>
+</body>
+</html>
