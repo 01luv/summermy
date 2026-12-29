@@ -15,6 +15,10 @@
   <style>
     .fori-wrap {
       position: relative;
+      box-sizing: border-box;
+      width: 100%;
+      max-width: 412px;
+      margin: 0 auto;
       background: #ffffff;
       color: #2e2e2e;
       font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
@@ -233,49 +237,30 @@
     .fori-main b, .fori-sub b { font-weight: 700; }
 
     /* Prompt */
-    .fori-prompt {
+    .fori-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .fori-thumb {
+      display: block;
+      padding: 0;
       border: 1px solid #ebebeb;
       border-radius: 3px;
-      padding: 10px 11px;
-      margin-bottom: 8px;
-    }
-
-    .fori-prompt:last-child { margin-bottom: 0; }
-
-    .fori-prompt-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 5px;
-    }
-
-    .fori-prompt-label {
-      font-weight: 700;
-      color: #9ecfe6;
-    }
-
-    .fori-copy {
-      flex: none;
-      border: 1px solid #ebebeb;
-      border-radius: 3px;
-      background: #ffffff;
-      color: #9ecfe6;
-      font-family: inherit;
-      font-size: inherit;
-      letter-spacing: inherit;
-      line-height: 1.4;
-      padding: 2px 7px;
+      background: #fafafa;
+      aspect-ratio: 450 / 1500;
+      overflow: hidden;
       cursor: pointer;
     }
 
-    .fori-copy:hover { background: #fafafa; }
+    .fori-thumb:hover { border-color: #cfcfcf; }
 
-    .fori-prompt-body {
-      color: #5a5a5a;
-      word-break: break-word;
-      user-select: all;
-      -webkit-user-select: all;
+    .fori-thumb img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
     }
 
     /* 키패드 */
@@ -554,40 +539,27 @@
 
   <!-- Prompt -->
   <div class="fori-pop" id="fori-ng">
-    <div class="fori-pop-inner">
+    <div class="fori-pop-inner nofade">
       <a class="fori-close" href="#fori-home">&times;</a>
       <div class="fori-pop-title tight">Prompt</div>
-      <div class="fori-note">copy𖤐 를 누르면 복사됩니다</div>
-      <div class="fori-scroll">
-
-        <div class="fori-prompt">
-          <div class="fori-prompt-head">
-            <span class="fori-prompt-label">&lt;우주&gt;</span>
-            <button class="fori-copy" type="button" onclick="foriCopy(this)">copy𖤐</button>
-          </div>
-          <div class="fori-prompt-body">boy, 1.5::aged up::, short hair, light blue hair, hair between eyes, long low ponytail, 1.5::long ponytail::, tied hair, pale skin, light green eyes, dark navy military uniform, dark navy peaked cap gold emblem and gold chin strap, white necktie, double-breasted military coat, gold buttons, gold trim, iron cross badge on chest, epaulettes, chest pocket, large gold folded cuffs, black dress shirt, black leather gloves, wide black belt with large gold buckle,</div>
-        </div>
-
-        <div class="fori-prompt">
-          <div class="fori-prompt-head">
-            <span class="fori-prompt-label">&lt;세계&gt;</span>
-            <button class="fori-copy" type="button" onclick="foriCopy(this)">copy𖤐</button>
-          </div>
-          <div class="fori-prompt-body">girl, light silver hair, long hair, low twintails, black hair ribbon, black hairband, pale skin, light blue eyes, tareme, small breasts, white dress shirt, black necktie, black jacket, black pleated skirt, frilled skirt, bare legs, smile eyes,</div>
-        </div>
-
+      <div class="fori-note" id="fori-copy-note">사진을 누르면 프롬프트가 복사됩니다</div>
+      <div class="fori-grid">
+        <button class="fori-thumb" type="button" onclick="foriCopy(this)" data-prompt="boy, 1.5::aged up::, short hair, light blue hair, hair between eyes, long low ponytail, 1.5::long ponytail::, tied hair, pale skin, light green eyes, dark navy military uniform, dark navy peaked cap gold emblem and gold chin strap, white necktie, double-breasted military coat, gold buttons, gold trim, iron cross badge on chest, epaulettes, chest pocket, large gold folded cuffs, black dress shirt, black leather gloves, wide black belt with large gold buckle,"><img src="prompt1.jpg" alt="우주"></button>
+        <button class="fori-thumb" type="button" onclick="foriCopy(this)" data-prompt="girl, light silver hair, long hair, low twintails, black hair ribbon, black hairband, pale skin, light blue eyes, tareme, small breasts, white dress shirt, black necktie, black jacket, black pleated skirt, frilled skirt, bare legs, smile eyes,"><img src="prompt2.jpg" alt="세계"></button>
+        <button class="fori-thumb" type="button" onclick="foriCopy(this)" data-prompt="boy, handsome young man, 2::short hair::, pure orange hair, light orange hair, strawberry blonde hair, messy hair, 2::swept bangs::, pale skin, 3::light blue eyes::, slender build, sharp jawline, white military uniform shirt, short sleeves, black shoulder boards, gold rank stripes, black necktie, gold winged badge, chest insignia, name tag pin, black dress pants, silver wristwatch, pilot uniform, naval officer uniform, light smile,"><img src="prompt3.jpg" alt="3"></button>
+        <button class="fori-thumb" type="button" onclick="foriCopy(this)" data-prompt="girl, black hair, long hair, 1.5::curtained hair, swept bangs::, 2::low ponytail::, 1::silver hairpin on right::, black ribbon, pale skin, gray eyes, 1.5::tareme::, small breasts, black ruffled camisole top with inner layer, white bow details, white layered skirt, black ribbon leg warmers, white hair scrunchies on hand, cute doll-like fashion, expressionless,"><img src="prompt4.jpg" alt="4"></button>
       </div>
     </div>
   </div>
 
   <script>
     function foriCopy(btn) {
-      var body = btn.parentNode.parentNode.querySelector(".fori-prompt-body");
-      var text = body.textContent.trim();
-      var label = btn.innerHTML;
+      var text = btn.getAttribute("data-prompt");
+      var note = document.getElementById("fori-copy-note");
+      var label = "사진을 누르면 프롬프트가 복사됩니다";
       var done = function () {
-        btn.textContent = "copied";
-        setTimeout(function () { btn.innerHTML = label; }, 1200);
+        note.textContent = "복사되었습니다 𖤐";
+        setTimeout(function () { note.textContent = label; }, 1200);
       };
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(done, function () { foriFallback(text, done); });
